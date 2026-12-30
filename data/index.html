@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>CabinClear | Airport Monitoring Dashboard</title>
+
+  <meta name="description" content="CabinClear monitors official UK airport security and liquids guidance websites for changes.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f9;
+      color: #172033;
+      margin: 0;
+      padding: 24px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    header {
+      margin-bottom: 25px;
+    }
+
+    .brand {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #172033;
+    }
+
+    .subtitle {
+      color: #657084;
+      margin-top: 6px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    button {
+      background: #172033;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 17px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background: #334155;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .summary-card {
+      background: white;
+      border: 1px solid #e1e6ed;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .summary-label {
+      color: #657084;
+      font-size: 13px;
+    }
+
+    .summary-number {
+      font-size: 30px;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .airport-card {
+      background: white;
+      border: 1px solid #e1e6ed;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .airport-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .airport-name {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .detail {
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      min-width: 0;
+    }
+
+    .detail-label {
+      color: #657084;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .detail-value {
+      font-weight: 600;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .success {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .failed {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .changed {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .unchanged {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .unknown {
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .source-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: #155eef;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .source-link:hover {
+      text-decoration: underline;
+    }
+
+    .error-message {
+      color: #991b1b;
+      background: #fff1f2;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-top: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .notice {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 22px;
+      font-size: 13px;
+      color: #9a3412;
+      line-height: 1.6;
+    }
+
+    footer {
+      margin-top: 30px;
+      padding: 20px 0;
+      border-top: 1px solid #e1e6ed;
+      color: #657084;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 650px) {
+      body {
+        padding: 14px;
+      }
+
+      .summary {
+        grid-template-columns: 1fr;
+      }
+
+      .details {
+        grid-template-columns: 1fr;
+      }
+
+      .brand {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<main>
+
+  <header>
+    <div class="brand">CabinClear</div>
+
+    <p class="subtitle">
+      UK Airport Security Monitoring Dashboard
+    </p>
+  </header>
+
+  <div class="topbar">
+    <div>
+      <strong>Airport monitoring overview</strong>
+      <div class="subtitle">
+        Monitoring official airport guidance websites
+      </div>
+    </div>
+
+    <button onclick="loadDashboard()">
+      Refresh dashboard
+    </button>
+  </div>
+
+  <section class="summary">
+
+    <div class="summary-card">
+      <div class="summary-label">
+        Airports monitored
+      </div>
+
+      <div class="summary-number" id="airportCount">
+        5
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-label">
+        Changes detected
+      </div>
+
+      <div class="summary-number" id="changeCount">
+        —
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-label">
+        Failed checks
+      </div>
+
+      <div class="summary-number" id="failedCount">
+        —
+      </div>
+    </div>
+
+  </section>
+
+  <h2 class="section-title">
+    Airport monitoring status
+  </h2>
+
+  <div id="lastUpdated" class="subtitle">
+    Loading monitoring information...
+  </div>
+
+  <section id="airportList"></section>
+
+  <div class="notice">
+    <strong>Monitoring information:</strong>
+    CabinClear detects changes to the readable content of
+    airport webpages. A detected change does not necessarily
+    mean the airport's security policy or liquids allowance
+    has changed. Official airport guidance should always be
+    checked before travelling.
+
+    Liquids allowances shown here are initial reference
+    records and are not automatically verified by this monitor.
+  </div>
+
+  <footer>
+    CabinClear Airport Monitoring<br>
+    Monitoring data is generated by scheduled website checks.<br>
+    All timestamps are converted to your browser's local time.
+  </footer>
+
+</main>
+
+<script>
+
+const AIRPORTS = [
+  {
+    name: "Gatwick",
+    url: "https://www.gatwickairport.com/passenger-guides/security.html",
+    baseline_ml: 2000
+  },
+  {
+    name: "Heathrow",
+    url: "https://www.heathrow.com/at-the-airport/security-and-baggage/hand-baggage-and-liquids#liquids",
+    baseline_ml: 2000
+  },
+  {
+    name: "Stansted",
+    url: "https://www.stanstedairport.com/help/security/",
+    baseline_ml: 100
+  },
+  {
+    name: "Manchester",
+    url: "https://www.manchesterairport.co.uk/help/security/",
+    baseline_ml: 100
+  },
+  {
+    name: "Edinburgh",
+    url: "https://www.edinburghairport.com/prepare/airport-security/liquids-food-items-electricals",
+    baseline_ml: 2000
+  }
+];
+
+
+function createElement(tag, className, text) {
+
+  const element = document.createElement(tag);
+
+  if (className) {
+    element.className = className;
+  }
+
+  if (text !== undefined) {
+    element.textContent = text;
+  }
+
+  return element;
+}
+
+
+function formatDate(dateString) {
+
+  if (!dateString) {
+    return "Not checked";
+  }
+
+  const date = new Date(dateString);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Invalid date";
+  }
+
+  return date.toLocaleString();
+}
+
+
+function createAirportCard(airport, result) {
+
+  const card = createElement(
+    "article",
+    "airport-card"
+  );
+
+  const heading = createElement(
+    "div",
+    "airport-heading"
+  );
+
+  const name = createElement(
+    "div",
+    "airport-name",
+    airport.name
+  );
+
+  const checkStatus = result
+    ? result.check_status
+    : "not_started";
+
+  const statusLabel = checkStatus === "success"
+    ? "Check successful"
+    : checkStatus === "failed"
+      ? "Check failed"
+      : "Awaiting first check";
+
+  const statusClass = checkStatus === "success"
+    ? "success"
+    : checkStatus === "failed"
+      ? "failed"
+      : "unknown";
+
+  const status = createElement(
+    "span",
+    "status " + statusClass,
+    statusLabel
+  );
+
+  heading.append(name, status);
+
+  const details = createElement(
+    "div",
+    "details"
+  );
+
+  const changeValue = !result
+    ? "Not available"
+    : result.change_detected === true
+      ? "Change detected"
+      : result.change_detected === false
+        ? "No change detected"
+        : "Not available";
+
+  const changeClass = !result
+    ? "unknown"
+    : result.change_detected === true
+      ? "changed"
+      : result.change_detected === false
+        ? "unchanged"
+        : "unknown";
+
+  const fields = [
+    [
+      "Last checked",
+      result ? formatDate(result.checked_at_utc) : "Not checked"
+    ],
+    [
+      "Change status",
+      changeValue
+    ],
+    [
+      "Recorded liquids baseline",
+      airport.baseline_ml + " ml"
+    ],
+    [
+      "Monitoring result",
+      result ? (result.change_type || "Not available") : "Awaiting first check"
+    ]
+  ];
+
+  fields.forEach((field, index) => {
+
+    const detail = createElement(
+      "div",
+      "detail"
+    );
+
+    detail.append(
+      createElement(
+        "div",
+        "detail-label",
+        field[0]
+      )
+    );
+
+    const value = createElement(
+      "div",
+      "detail-value",
+      field[1]
+    );
+
+    if (index === 1) {
+      value.className += " status " + changeClass;
+    }
+
+    detail.append(value);
+
+    details.append(detail);
+
+  });
+
+  const link = createElement(
+    "a",
+    "source-link",
+    "Open official airport website →"
+  );
+
+  link.href = airport.url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+
+  card.append(
+    heading,
+    details,
+    link
+  );
+
+  if (result && result.error) {
+
+    const error = createElement(
+      "div",
+      "error-message",
+      "Error: " + result.error
+    );
+
+    card.append(error);
+
+  }
+
+  return card;
+}
+
+
+async function loadDashboard() {
+
+  const airportList = document.getElementById(
+    "airportList"
+  );
+
+  const lastUpdated = document.getElementById(
+    "lastUpdated"
+  );
+
+  airportList.innerHTML = "";
+
+  lastUpdated.textContent =
+    "Loading monitoring information...";
+
+  try {
+
+    const response = await fetch(
+      "data/status.json?refresh=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error(
+        "Monitoring data could not be loaded."
+      );
+    }
+
+    const data = await response.json();
+
+    const results = data.airports || [];
+
+    const resultsByName = {};
+
+    results.forEach(result => {
+      resultsByName[result.airport] = result;
+    });
+
+    const successful = results.filter(
+      result => result.check_status === "success"
+    ).length;
+
+    const failed = results.filter(
+      result => result.check_status === "failed"
+    ).length;
+
+    const changes = results.filter(
+      result =>
+        result.check_status === "success" &&
+        result.change_detected === true
+    ).length;
+
+    document.getElementById(
+      "airportCount"
+    ).textContent = AIRPORTS.length;
+
+    document.getElementById(
+      "changeCount"
+    ).textContent = changes;
+
+    document.getElementById(
+      "failedCount"
+    ).textContent = failed;
+
+    lastUpdated.textContent =
+      "Monitoring data updated: " +
+      formatDate(data.generated_at_utc);
+
+    AIRPORTS.forEach(airport => {
+
+      const result = resultsByName[airport.name];
+
+      const card = createAirportCard(
+        airport,
+        result
+      );
+
+      airportList.append(card);
+
+    });
+
+  } catch (error) {
+
+    lastUpdated.textContent =
+      "Unable to load monitoring data: " +
+      error.message;
+
+    AIRPORTS.forEach(airport => {
+
+      airportList.append(
+        createAirportCard(airport, null)
+      );
+
+    });
+
+  }
+
+}
+
+
+loadDashboard();
+
+</script>
+
+</body>
+</html>
