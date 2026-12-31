@@ -457,6 +457,12 @@ def monitor_airport(airport, previous):
 
 
 def main():
+        # Create an empty review queue if one does not exist.
+    if not REVIEW_FILE.exists():
+        REVIEW_FILE.write_text(
+            json.dumps({"reviews": []}, indent=2),
+            encoding="utf-8"
+        )
     DATA_DIR.mkdir(exist_ok=True)
     SNAPSHOT_DIR.mkdir(exist_ok=True)
     EXTRACTED_DIR.mkdir(exist_ok=True)
