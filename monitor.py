@@ -58,20 +58,35 @@ LIQUIDS_TERMS = [
 ELECTRONICS_TERMS = [
     "laptop",
     "laptops",
+    "notebook computer",
     "tablet",
     "tablets",
+    "ipad",
+    "kindle",
     "computer",
     "computers",
     "electronic",
     "electronics",
     "electrical",
+    "electrical item",
     "electrical items",
+    "electronic device",
     "electronic devices",
+    "electrical device",
     "electrical devices",
+    "large electrical",
+    "large electronic",
     "remove from your bag",
     "remove from bags",
+    "remove from the bag",
     "take out of your bag",
-    "screening tray"
+    "take out of the bag",
+    "must be removed",
+    "must be taken out",
+    "remain in your bag",
+    "stay inside your hand luggage",
+    "screening tray",
+    "security tray"
 ]
 
 # Additional context that may help identify exceptions.
