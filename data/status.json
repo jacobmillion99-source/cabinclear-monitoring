@@ -1,5 +1,60 @@
-
 {
-  "generated_at_utc": null,
-  "airports": []
+  "generated_at_utc": "2026-12-31T14:02:25.256128+00:00",
+  "airports": [
+    {
+      "airport": "Gatwick",
+      "url": "https://www.gatwickairport.com/passenger-guides/security.html",
+      "baseline_ml": 2000,
+      "checked_at_utc": "2026-12-31T14:02:12.934131+00:00",
+      "check_status": "success",
+      "change_detected": false,
+      "change_type": "baseline_created",
+      "content_hash": "992d82588748d2ecb5bcb566ebd65b9a02e3333b9421cb3ea0420559b1cd8ac1",
+      "error": null
+    },
+    {
+      "airport": "Heathrow",
+      "url": "https://www.heathrow.com/at-the-airport/security-and-baggage/hand-baggage-and-liquids#liquids",
+      "baseline_ml": 2000,
+      "checked_at_utc": "2026-12-31T14:02:15.524010+00:00",
+      "check_status": "success",
+      "change_detected": false,
+      "change_type": "baseline_created",
+      "content_hash": "755acd1a487550260822516a3c52814804420c143d889a7dc52669c0d45bf350",
+      "error": null
+    },
+    {
+      "airport": "Stansted",
+      "url": "https://www.stanstedairport.com/help/security/",
+      "baseline_ml": 100,
+      "checked_at_utc": "2026-12-31T14:02:18.111254+00:00",
+      "check_status": "success",
+      "change_detected": false,
+      "change_type": "baseline_created",
+      "content_hash": "03a74371c4c0b42998ec6b61cc01816d0e919b622826a4a31af16b3d2538f327",
+      "error": null
+    },
+    {
+      "airport": "Manchester",
+      "url": "https://www.manchesterairport.co.uk/help/security/",
+      "baseline_ml": 100,
+      "checked_at_utc": "2026-12-31T14:02:20.697807+00:00",
+      "check_status": "success",
+      "change_detected": false,
+      "change_type": "baseline_created",
+      "content_hash": "1e95a19cc4b06aebc57c475a6cadd8e3b6b08e4db4bb202b910f33a2d2b70180",
+      "error": null
+    },
+    {
+      "airport": "Edinburgh",
+      "url": "https://www.edinburghairport.com/prepare/airport-security/liquids-food-items-electricals",
+      "baseline_ml": 2000,
+      "checked_at_utc": "2026-12-31T14:02:23.143980+00:00",
+      "check_status": "failed",
+      "change_detected": false,
+      "change_type": "check_failed",
+      "content_hash": null,
+      "error": "HTTP error: 403 Client Error: Forbidden for url: https://www.edinburghairport.com/prepare/airport-security/liquids-food-items-electricals"
+    }
+  ]
 }
