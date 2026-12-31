@@ -306,6 +306,105 @@ def record_passage_change(
     print(f"REVIEW NEEDED: {airport_name} - {category}")
 
 
+def record_electronics_conflict(airport_name, source_url, passages):
+    """
+    Flag pages that contain both:
+    - guidance saying large electronics can stay in hand luggage
+    - guidance saying laptops or tablets may need separate screening
+
+    This is a prompt for human review, not a decision about the rule.
+    """
+
+    combined_text = "\n".join(passages)
+    text_lower = combined_text.lower()
+
+    stay_pattern = (
+        r"(?:can|may)\s+(?:also\s+)?be\s+left\s+"
+        r"(?:inside|in)\s+your\s+hand luggage"
+    )
+
+    remove_pattern = r"may be asked to remove"
+
+    has_stay_guidance = (
+        re.search(stay_pattern, text_lower) is not None
+    )
+
+    has_removal_guidance = (
+        re.search(remove_pattern, text_lower) is not None
+        and (
+            "laptop" in text_lower
+            or "tablet" in text_lower
+        )
+    )
+
+    # Only continue if both types of guidance appear.
+    if not (has_stay_guidance and has_removal_guidance):
+        return
+
+    category = "Potentially conflicting electronics guidance"
+
+    # Read the existing review queue safely.
+    if REVIEW_FILE.exists():
+        try:
+            review_data = json.loads(
+                REVIEW_FILE.read_text(encoding="utf-8")
+            )
+        except (json.JSONDecodeError, OSError) as error:
+            raise ValueError(
+                "The review queue could not be read safely. "
+                "No review records have been overwritten."
+            ) from error
+    else:
+        review_data = {"reviews": []}
+
+    if not isinstance(review_data, dict):
+        raise ValueError("The review queue has an invalid structure.")
+
+    if not isinstance(review_data.get("reviews"), list):
+        raise ValueError("The review queue is missing its reviews list.")
+
+    # Do not add another alert if this issue is already recorded.
+    already_recorded = any(
+        item.get("airport") == airport_name
+        and item.get("category") == category
+        for item in review_data["reviews"]
+        if isinstance(item, dict)
+    )
+
+    if already_recorded:
+        return
+
+    review_item = {
+        "airport": airport_name,
+        "source": source_url,
+        "category": category,
+        "detected_at_utc": now_utc(),
+        "status": "needs_review",
+        "previous_text": "",
+        "new_text": combined_text,
+        "note": (
+            "The official page contains both guidance saying large "
+            "electronics can stay in hand luggage and guidance saying "
+            "laptops or tablets may be removed for separate screening. "
+            "These statements may relate to different circumstances or "
+            "screening procedures. This is not confirmation of a rule "
+            "change or proof that the guidance conflicts. A person must "
+            "check the official source and clarify the applicable rule."
+        )
+    }
+
+    review_data["reviews"].append(review_item)
+
+    REVIEW_FILE.write_text(
+        json.dumps(review_data, indent=2),
+        encoding="utf-8"
+    )
+
+    print(
+        f"CONFLICTING GUIDANCE FOR REVIEW: {airport_name}"
+    )
+
+
 def monitor_airport(airport, previous):
     name = airport["airport"]
     url = airport["source"]
@@ -423,6 +522,13 @@ def monitor_airport(airport, previous):
             url,
             "Large electronics and screening",
             electronics_file,
+            electronics_passages
+        )
+
+        # Check for potentially conflicting electronics guidance.
+        record_electronics_conflict(
+            name,
+            url,
             electronics_passages
         )
 
