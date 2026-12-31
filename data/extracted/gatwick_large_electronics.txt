@@ -1,6 +1,6 @@
 Airport: Gatwick
 Category: Large electronics and screening
-Extracted at UTC: 2026-12-31T15:40:13.672865+00:00
+Extracted at UTC: 2026-12-31T15:48:51.568026+00:00
 Passages found: 3
 
 in place at all UK airports so we've pulled together some guidance on how to prepare for security and what you can and can't take through. We've also included advice about specific items such as baby milk, medicines and electrical items. Making sure passengers only bring appropriate items on board their flight is one of our biggest responsibilities. Please follow this advice to ensure your journey through security is as smooth as possible: Have your bo
