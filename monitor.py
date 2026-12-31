@@ -16,6 +16,7 @@ EXTRACTED_DIR = DATA_DIR / "extracted"
 
 STATUS_FILE = DATA_DIR / "status.json"
 RULES_FILE = DATA_DIR / "airport_rules.json"
+REVIEW_FILE = DATA_DIR / "review_queue.json"
 
 
 # Words and phrases used to find relevant passages.
@@ -204,7 +205,97 @@ def save_passages(file_path, airport_name, category, passages):
         encoding="utf-8"
     )
 
+def read_previous_passages(file_path):
+    """
+    Read previously saved passages, excluding the changing timestamp
+    and other metadata in the file header.
+    """
 
+    if not file_path.exists():
+        return None
+
+    content = file_path.read_text(encoding="utf-8")
+
+    # Remove the metadata header.
+    parts = content.split("\n\n", 1)
+
+    if len(parts) == 2:
+        content = parts[1]
+
+    # Ignore harmless differences in spacing and line breaks.
+    return " ".join(content.split())
+
+
+def record_passage_change(
+    airport_name,
+    source_url,
+    category,
+    file_path,
+    new_passages
+):
+    """
+    Compare new passages with the previous saved version.
+    Record differences for human review only.
+    """
+
+    previous_text = read_previous_passages(file_path)
+
+    # No previous file means this is the first baseline.
+    if previous_text is None:
+        return
+
+    if new_passages:
+        new_text = "\n\n--- PASSAGE ---\n\n".join(new_passages)
+    else:
+        new_text = (
+            "No matching passages were found during this check.\n"
+            "This does not mean the airport has no relevant rules."
+        )
+
+    new_text_normalized = " ".join(new_text.split())
+
+    # No meaningful difference: nothing to review.
+    if previous_text == new_text_normalized:
+        return
+
+    # Load the existing review queue.
+    if REVIEW_FILE.exists():
+        try:
+            review_data = json.loads(
+                REVIEW_FILE.read_text(encoding="utf-8")
+            )
+        except (json.JSONDecodeError, OSError):
+            review_data = {"reviews": []}
+    else:
+        review_data = {"reviews": []}
+
+    if not isinstance(review_data.get("reviews"), list):
+        review_data = {"reviews": []}
+
+    review_item = {
+        "airport": airport_name,
+        "source": source_url,
+        "category": category,
+        "detected_at_utc": now_utc(),
+        "status": "needs_review",
+        "previous_text": previous_text,
+        "new_text": new_text,
+        "note": (
+            "A difference was detected in extracted website text. "
+            "This is not confirmation that an airport rule changed."
+        )
+    }
+
+    review_data["reviews"].append(review_item)
+
+    REVIEW_FILE.write_text(
+        json.dumps(review_data, indent=2),
+        encoding="utf-8"
+    )
+
+    print(
+        f"REVIEW NEEDED: {airport_name} - {category}"
+    )
 def monitor_airport(airport, previous):
     name = airport["airport"]
     url = airport["source"]
@@ -304,7 +395,23 @@ def monitor_airport(airport, previous):
             page_text,
             ELECTRONICS_TERMS
         )
+        # Compare new passages with the previous saved versions.
+        # Differences are recorded for human review only.
+        record_passage_change(
+            name,
+            url,
+            "Liquids and liquids screening",
+            liquids_file,
+            liquids_passages
+        )
 
+        record_passage_change(
+            name,
+            url,
+            "Large electronics and screening",
+            electronics_file,
+            electronics_passages
+        )
         # Save the extracted passages separately.
         save_passages(
             liquids_file,
