@@ -2,6 +2,7 @@
 import json
 import hashlib
 import time
+import re
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -11,13 +12,73 @@ from bs4 import BeautifulSoup
 
 DATA_DIR = Path("data")
 SNAPSHOT_DIR = DATA_DIR / "snapshots"
+EXTRACTED_DIR = DATA_DIR / "extracted"
 
 STATUS_FILE = DATA_DIR / "status.json"
 RULES_FILE = DATA_DIR / "airport_rules.json"
 
 
+# Words and phrases used to find relevant passages.
+# These identify material for review; they do not prove a rule.
+LIQUIDS_TERMS = [
+    "liquid",
+    "liquids",
+    "100ml",
+    "100 ml",
+    "2 litre",
+    "2 litre",
+    "2,000ml",
+    "2000ml",
+    "toiletries",
+    "clear plastic bag",
+    "plastic bag",
+    "separate bag",
+    "remove from bag",
+    "take out of bag",
+    "screening tray"
+]
+
+ELECTRONICS_TERMS = [
+    "laptop",
+    "laptops",
+    "tablet",
+    "tablets",
+    "computer",
+    "computers",
+    "electronic",
+    "electronics",
+    "electrical",
+    "electrical items",
+    "electronic devices",
+    "electrical devices",
+    "remove from your bag",
+    "remove from bags",
+    "take out of your bag",
+    "screening tray"
+]
+
+# Additional context that may help identify exceptions.
+CONTEXT_TERMS = [
+    "terminal",
+    "temporary",
+    "currently",
+    "until further notice",
+    "restriction",
+    "restricted",
+    "security lane",
+    "security lanes"
+]
+
+CONTEXT_CHARS = 220
+
+
 def now_utc():
     return datetime.now(timezone.utc).isoformat()
+
+
+def make_slug(name):
+    """Create a safe filename from an airport name."""
+    return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
 def load_airports():
@@ -65,12 +126,94 @@ def clean_page(html):
     return " ".join(text.split())
 
 
+def extract_passages(page_text, terms):
+    """
+    Find text around relevant terms.
+
+    These passages are evidence for review, not verified rules.
+    """
+
+    lower_text = page_text.lower()
+    matches = []
+
+    all_terms = terms + CONTEXT_TERMS
+
+    for term in all_terms:
+        search_from = 0
+        term_lower = term.lower()
+
+        while True:
+            position = lower_text.find(term_lower, search_from)
+
+            if position == -1:
+                break
+
+            start = max(0, position - CONTEXT_CHARS)
+            end = min(
+                len(page_text),
+                position + len(term) + CONTEXT_CHARS
+            )
+
+            matches.append((start, end))
+            search_from = position + len(term)
+
+    if not matches:
+        return []
+
+    # Merge overlapping passages to avoid repeated text.
+    matches.sort()
+    merged = []
+
+    for start, end in matches:
+        if not merged or start > merged[-1][1]:
+            merged.append([start, end])
+        else:
+            merged[-1][1] = max(merged[-1][1], end)
+
+    passages = []
+
+    for start, end in merged:
+        passage = page_text[start:end].strip()
+
+        if passage and passage not in passages:
+            passages.append(passage)
+
+    return passages
+
+
+def save_passages(file_path, airport_name, category, passages):
+    """Save extracted passages for later comparison and review."""
+
+    if passages:
+        content = "\n\n--- PASSAGE ---\n\n".join(passages)
+    else:
+        content = (
+            "No matching passages were found during this check.\n"
+            "This does not mean the airport has no relevant rules."
+        )
+
+    header = (
+        f"Airport: {airport_name}\n"
+        f"Category: {category}\n"
+        f"Extracted at UTC: {now_utc()}\n"
+        f"Passages found: {len(passages)}\n\n"
+    )
+
+    file_path.write_text(
+        header + content,
+        encoding="utf-8"
+    )
+
+
 def monitor_airport(airport, previous):
     name = airport["airport"]
     url = airport["source"]
+    slug = make_slug(name)
 
-    snapshot_file = (
-        SNAPSHOT_DIR / f"{name.lower()}.txt"
+    snapshot_file = SNAPSHOT_DIR / f"{slug}.txt"
+    liquids_file = EXTRACTED_DIR / f"{slug}_liquids.txt"
+    electronics_file = (
+        EXTRACTED_DIR / f"{slug}_large_electronics.txt"
     )
 
     previous_hash = previous.get("content_hash")
@@ -84,6 +227,12 @@ def monitor_airport(airport, previous):
         "change_detected": False,
         "change_type": "check_failed",
         "content_hash": previous_hash,
+        "extraction": {
+            "liquids_passages": None,
+            "large_electronics_passages": None,
+            "liquids_file": str(liquids_file),
+            "large_electronics_file": str(electronics_file)
+        },
         "error": None
     }
 
@@ -139,9 +288,36 @@ def monitor_airport(airport, previous):
             change_type = "no_change"
             change_detected = False
 
+        # Save the full readable page.
         snapshot_file.write_text(
             page_text,
             encoding="utf-8"
+        )
+
+        # Extract liquids and large-electronics passages.
+        liquids_passages = extract_passages(
+            page_text,
+            LIQUIDS_TERMS
+        )
+
+        electronics_passages = extract_passages(
+            page_text,
+            ELECTRONICS_TERMS
+        )
+
+        # Save the extracted passages separately.
+        save_passages(
+            liquids_file,
+            name,
+            "Liquids and liquids screening",
+            liquids_passages
+        )
+
+        save_passages(
+            electronics_file,
+            name,
+            "Large electronics and screening",
+            electronics_passages
         )
 
         result.update({
@@ -149,6 +325,12 @@ def monitor_airport(airport, previous):
             "change_detected": change_detected,
             "change_type": change_type,
             "content_hash": content_hash,
+            "extraction": {
+                "liquids_passages": len(liquids_passages),
+                "large_electronics_passages": len(electronics_passages),
+                "liquids_file": str(liquids_file),
+                "large_electronics_file": str(electronics_file)
+            },
             "error": None
         })
 
@@ -170,8 +352,8 @@ def monitor_airport(airport, previous):
 def main():
     DATA_DIR.mkdir(exist_ok=True)
     SNAPSHOT_DIR.mkdir(exist_ok=True)
+    EXTRACTED_DIR.mkdir(exist_ok=True)
 
-    # Load the airport list from the structured information file.
     airports = load_airports()
 
     # Load previous monitoring results.
@@ -200,7 +382,6 @@ def main():
         previous = previous_results.get(name, {})
 
         result = monitor_airport(airport, previous)
-
         results.append(result)
 
         print(
@@ -208,6 +389,16 @@ def main():
             f"{result['check_status']} - "
             f"{result['change_type']}"
         )
+
+        if result["check_status"] == "success":
+            extraction = result["extraction"]
+
+            print(
+                "Passages found - "
+                f"Liquids: {extraction['liquids_passages']}, "
+                "Large electronics: "
+                f"{extraction['large_electronics_passages']}"
+            )
 
         if result["error"]:
             print(f"Error: {result['error']}")
