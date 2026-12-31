@@ -19,8 +19,9 @@ RULES_FILE = DATA_DIR / "airport_rules.json"
 REVIEW_FILE = DATA_DIR / "review_queue.json"
 
 
-# Words and phrases used to find relevant passages.
-# These identify material for review; they do not prove a rule.
+# These terms identify relevant website sentences.
+# They do not prove that an airport rule has changed.
+
 LIQUIDS_TERMS = [
     "liquid",
     "liquids",
@@ -89,20 +90,6 @@ ELECTRONICS_TERMS = [
     "security tray"
 ]
 
-# Additional context that may help identify exceptions.
-CONTEXT_TERMS = [
-    "terminal",
-    "temporary",
-    "currently",
-    "until further notice",
-    "restriction",
-    "restricted",
-    "security lane",
-    "security lanes"
-]
-
-CONTEXT_CHARS = 220
-
 
 def now_utc():
     return datetime.now(timezone.utc).isoformat()
@@ -114,7 +101,7 @@ def make_slug(name):
 
 
 def load_airports():
-    """Load airport names and source URLs from airport_rules.json."""
+    """Load airport names and source URLs."""
 
     if not RULES_FILE.exists():
         raise FileNotFoundError(
@@ -145,6 +132,8 @@ def load_airports():
 
 
 def clean_page(html):
+    """Remove page elements that are not useful for text monitoring."""
+
     soup = BeautifulSoup(html, "html.parser")
 
     for element in soup([
@@ -160,62 +149,38 @@ def clean_page(html):
 
 def extract_passages(page_text, terms):
     """
-    Find text around relevant terms.
+    Extract sentences containing relevant security terms.
 
-    These passages are evidence for review, not verified rules.
+    This creates focused evidence for human review.
+    It does not determine or verify airport rules.
     """
 
-    lower_text = page_text.lower()
-    matches = []
-
-        # Only topic-specific terms trigger extraction.
-    # Generic context words such as "terminal" do not
-    # trigger passages on their own.
-    for term in terms:
-        search_from = 0
-        term_lower = term.lower()
-
-        while True:
-            position = lower_text.find(term_lower, search_from)
-
-            if position == -1:
-                break
-
-            start = max(0, position - CONTEXT_CHARS)
-            end = min(
-                len(page_text),
-                position + len(term) + CONTEXT_CHARS
-            )
-
-            matches.append((start, end))
-            search_from = position + len(term)
-
-    if not matches:
-        return []
-
-    # Merge overlapping passages to avoid repeated text.
-    matches.sort()
-    merged = []
-
-    for start, end in matches:
-        if not merged or start > merged[-1][1]:
-            merged.append([start, end])
-        else:
-            merged[-1][1] = max(merged[-1][1], end)
+    sentences = re.split(r"(?<=[.!?])\s+", page_text)
 
     passages = []
+    seen = set()
 
-    for start, end in merged:
-        passage = page_text[start:end].strip()
+    for sentence in sentences:
+        sentence = " ".join(sentence.split())
 
-        if passage and passage not in passages:
-            passages.append(passage)
+        if not sentence:
+            continue
+
+        sentence_lower = sentence.lower()
+
+        if any(term.lower() in sentence_lower for term in terms):
+
+            comparison_text = sentence_lower.strip()
+
+            if comparison_text not in seen:
+                passages.append(sentence)
+                seen.add(comparison_text)
 
     return passages
 
 
 def save_passages(file_path, airport_name, category, passages):
-    """Save extracted passages for later comparison and review."""
+    """Save extracted sentences for later comparison."""
 
     if passages:
         content = "\n\n--- PASSAGE ---\n\n".join(passages)
@@ -237,24 +202,20 @@ def save_passages(file_path, airport_name, category, passages):
         encoding="utf-8"
     )
 
+
 def read_previous_passages(file_path):
-    """
-    Read previously saved passages, excluding the changing timestamp
-    and other metadata in the file header.
-    """
+    """Read previously saved passages without their changing metadata."""
 
     if not file_path.exists():
         return None
 
     content = file_path.read_text(encoding="utf-8")
 
-    # Remove the metadata header.
     parts = content.split("\n\n", 1)
 
     if len(parts) == 2:
         content = parts[1]
 
-    # Ignore harmless differences in spacing and line breaks.
     return " ".join(content.split())
 
 
@@ -266,13 +227,13 @@ def record_passage_change(
     new_passages
 ):
     """
-    Compare new passages with the previous saved version.
+    Compare new extracted sentences with the previous baseline.
     Record differences for human review only.
     """
 
     previous_text = read_previous_passages(file_path)
 
-    # No previous file means this is the first baseline.
+    # First run using this extraction method creates a baseline.
     if previous_text is None:
         return
 
@@ -286,23 +247,28 @@ def record_passage_change(
 
     new_text_normalized = " ".join(new_text.split())
 
-    # No meaningful difference: nothing to review.
     if previous_text == new_text_normalized:
         return
 
-    # Load the existing review queue.
+    # Preserve existing queue records.
     if REVIEW_FILE.exists():
         try:
             review_data = json.loads(
                 REVIEW_FILE.read_text(encoding="utf-8")
             )
-        except (json.JSONDecodeError, OSError):
-            review_data = {"reviews": []}
+        except (json.JSONDecodeError, OSError) as error:
+            raise ValueError(
+                "The review queue could not be read safely. "
+                "No review records have been overwritten."
+            ) from error
     else:
         review_data = {"reviews": []}
 
+    if not isinstance(review_data, dict):
+        raise ValueError("The review queue has an invalid structure.")
+
     if not isinstance(review_data.get("reviews"), list):
-        review_data = {"reviews": []}
+        raise ValueError("The review queue is missing its reviews list.")
 
     if not new_passages:
         review_note = (
@@ -314,7 +280,7 @@ def record_passage_change(
         )
     else:
         review_note = (
-            "A difference was detected in extracted website text. "
+            "A difference was detected in extracted website sentences. "
             "This is not confirmation that an airport rule changed. "
             "Check the official source manually."
         )
@@ -337,18 +303,23 @@ def record_passage_change(
         encoding="utf-8"
     )
 
-    print(
-        f"REVIEW NEEDED: {airport_name} - {category}"
-    )
+    print(f"REVIEW NEEDED: {airport_name} - {category}")
+
+
 def monitor_airport(airport, previous):
     name = airport["airport"]
     url = airport["source"]
     slug = make_slug(name)
 
     snapshot_file = SNAPSHOT_DIR / f"{slug}.txt"
-    liquids_file = EXTRACTED_DIR / f"{slug}_liquids.txt"
+
+    # New filenames preserve the original extraction files.
+    liquids_file = (
+        EXTRACTED_DIR / f"{slug}_liquids_rules_v2.txt"
+    )
+
     electronics_file = (
-        EXTRACTED_DIR / f"{slug}_large_electronics.txt"
+        EXTRACTED_DIR / f"{slug}_large_electronics_rules_v2.txt"
     )
 
     previous_hash = previous.get("content_hash")
@@ -423,13 +394,11 @@ def monitor_airport(airport, previous):
             change_type = "no_change"
             change_detected = False
 
-        # Save the full readable page.
         snapshot_file.write_text(
             page_text,
             encoding="utf-8"
         )
 
-        # Extract liquids and large-electronics passages.
         liquids_passages = extract_passages(
             page_text,
             LIQUIDS_TERMS
@@ -439,8 +408,8 @@ def monitor_airport(airport, previous):
             page_text,
             ELECTRONICS_TERMS
         )
-        # Compare new passages with the previous saved versions.
-        # Differences are recorded for human review only.
+
+        # Compare against the new extraction baselines.
         record_passage_change(
             name,
             url,
@@ -456,7 +425,7 @@ def monitor_airport(airport, previous):
             electronics_file,
             electronics_passages
         )
-        # Save the extracted passages separately.
+
         save_passages(
             liquids_file,
             name,
@@ -501,19 +470,19 @@ def monitor_airport(airport, previous):
 
 
 def main():
-        # Create an empty review queue if one does not exist.
+    DATA_DIR.mkdir(exist_ok=True)
+    SNAPSHOT_DIR.mkdir(exist_ok=True)
+    EXTRACTED_DIR.mkdir(exist_ok=True)
+
+    # Create an empty review queue only if one does not exist.
     if not REVIEW_FILE.exists():
         REVIEW_FILE.write_text(
             json.dumps({"reviews": []}, indent=2),
             encoding="utf-8"
         )
-    DATA_DIR.mkdir(exist_ok=True)
-    SNAPSHOT_DIR.mkdir(exist_ok=True)
-    EXTRACTED_DIR.mkdir(exist_ok=True)
 
     airports = load_airports()
 
-    # Load previous monitoring results.
     if STATUS_FILE.exists():
         try:
             old_data = json.loads(
