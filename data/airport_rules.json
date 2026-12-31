@@ -1,0 +1,60 @@
+
+{
+  "airports": [
+    {
+      "airport": "Gatwick",
+      "country": "United Kingdom",
+      "terminal": "All terminals",
+      "liquids_allowance": null,
+      "liquids_screening": null,
+      "large_electronics": null,
+      "temporary_rules": null,
+      "source": "https://www.gatwickairport.com/passenger-guides/security.html",
+      "verification": "awaiting_review"
+    },
+    {
+      "airport": "Heathrow",
+      "country": "United Kingdom",
+      "terminal": "All terminals",
+      "liquids_allowance": null,
+      "liquids_screening": null,
+      "large_electronics": null,
+      "temporary_rules": null,
+      "source": "https://www.heathrow.com/at-the-airport/security-and-baggage/hand-baggage-and-liquids#liquids",
+      "verification": "awaiting_review"
+    },
+    {
+      "airport": "Stansted",
+      "country": "United Kingdom",
+      "terminal": "All terminals",
+      "liquids_allowance": null,
+      "liquids_screening": null,
+      "large_electronics": null,
+      "temporary_rules": null,
+      "source": "https://www.stanstedairport.com/help/security/",
+      "verification": "awaiting_review"
+    },
+    {
+      "airport": "Manchester",
+      "country": "United Kingdom",
+      "terminal": "All terminals",
+      "liquids_allowance": null,
+      "liquids_screening": null,
+      "large_electronics": null,
+      "temporary_rules": null,
+      "source": "https://www.manchesterairport.co.uk/help/security/",
+      "verification": "awaiting_review"
+    },
+    {
+      "airport": "Edinburgh",
+      "country": "United Kingdom",
+      "terminal": "All terminals",
+      "liquids_allowance": null,
+      "liquids_screening": null,
+      "large_electronics": null,
+      "temporary_rules": null,
+      "source": "https://www.edinburghairport.com/prepare/airport-security/liquids-food-items-electricals",
+      "verification": "awaiting_review"
+    }
+  ]
+}
