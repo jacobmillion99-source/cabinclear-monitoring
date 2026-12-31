@@ -304,6 +304,21 @@ def record_passage_change(
     if not isinstance(review_data.get("reviews"), list):
         review_data = {"reviews": []}
 
+        if not new_passages:
+        review_note = (
+            "No matching passages were found in this check, although "
+            "passages were found previously. The information may have "
+            "moved, the page may have changed, or extraction may have "
+            "failed. This is not confirmation that an airport rule "
+            "has been removed. Check the official source manually."
+        )
+    else:
+        review_note = (
+            "A difference was detected in extracted website text. "
+            "This is not confirmation that an airport rule changed. "
+            "Check the official source manually."
+        )
+
     review_item = {
         "airport": airport_name,
         "source": source_url,
@@ -312,10 +327,7 @@ def record_passage_change(
         "status": "needs_review",
         "previous_text": previous_text,
         "new_text": new_text,
-        "note": (
-            "A difference was detected in extracted website text. "
-            "This is not confirmation that an airport rule changed."
-        )
+        "note": review_note
     }
 
     review_data["reviews"].append(review_item)
