@@ -137,9 +137,10 @@ def extract_passages(page_text, terms):
     lower_text = page_text.lower()
     matches = []
 
-    all_terms = terms + CONTEXT_TERMS
-
-    for term in all_terms:
+        # Only topic-specific terms trigger extraction.
+    # Generic context words such as "terminal" do not
+    # trigger passages on their own.
+    for term in terms:
         search_from = 0
         term_lower = term.lower()
 
