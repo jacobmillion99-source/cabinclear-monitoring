@@ -304,7 +304,7 @@ def record_passage_change(
     if not isinstance(review_data.get("reviews"), list):
         review_data = {"reviews": []}
 
-        if not new_passages:
+    if not new_passages:
         review_note = (
             "No matching passages were found in this check, although "
             "passages were found previously. The information may have "
