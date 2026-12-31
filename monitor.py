@@ -9,41 +9,46 @@ import requests
 from bs4 import BeautifulSoup
 
 
-AIRPORTS = [
-    {
-        "name": "Gatwick",
-        "url": "https://www.gatwickairport.com/passenger-guides/security.html",
-        "baseline_ml": 2000
-    },
-    {
-        "name": "Heathrow",
-        "url": "https://www.heathrow.com/at-the-airport/security-and-baggage/hand-baggage-and-liquids#liquids",
-        "baseline_ml": 2000
-    },
-    {
-        "name": "Stansted",
-        "url": "https://www.stanstedairport.com/help/security/",
-        "baseline_ml": 100
-    },
-    {
-        "name": "Manchester",
-        "url": "https://www.manchesterairport.co.uk/help/security/",
-        "baseline_ml": 100
-    },
-    {
-        "name": "Edinburgh",
-        "url": "https://www.edinburghairport.com/prepare/airport-security/liquids-food-items-electricals",
-        "baseline_ml": 2000
-    }
-]
-
 DATA_DIR = Path("data")
 SNAPSHOT_DIR = DATA_DIR / "snapshots"
+
 STATUS_FILE = DATA_DIR / "status.json"
+RULES_FILE = DATA_DIR / "airport_rules.json"
 
 
 def now_utc():
     return datetime.now(timezone.utc).isoformat()
+
+
+def load_airports():
+    """Load airport names and source URLs from airport_rules.json."""
+
+    if not RULES_FILE.exists():
+        raise FileNotFoundError(
+            "data/airport_rules.json could not be found"
+        )
+
+    data = json.loads(
+        RULES_FILE.read_text(encoding="utf-8")
+    )
+
+    airports = data.get("airports", [])
+
+    if not airports:
+        raise ValueError(
+            "No airport records found in airport_rules.json"
+        )
+
+    for airport in airports:
+        if not airport.get("airport"):
+            raise ValueError("An airport record is missing its name")
+
+        if not airport.get("source"):
+            raise ValueError(
+                f"{airport['airport']} is missing its source URL"
+            )
+
+    return airports
 
 
 def clean_page(html):
@@ -56,21 +61,25 @@ def clean_page(html):
         element.decompose()
 
     text = soup.get_text(separator=" ", strip=True)
+
     return " ".join(text.split())
 
 
 def monitor_airport(airport, previous):
-    name = airport["name"]
-    snapshot_file = SNAPSHOT_DIR / f"{name.lower()}.txt"
+    name = airport["airport"]
+    url = airport["source"]
+
+    snapshot_file = (
+        SNAPSHOT_DIR / f"{name.lower()}.txt"
+    )
 
     previous_hash = previous.get("content_hash")
-    checked_at = now_utc()
 
     result = {
         "airport": name,
-        "url": airport["url"],
-        "baseline_ml": airport["baseline_ml"],
-        "checked_at_utc": checked_at,
+        "url": url,
+        "baseline_ml": previous.get("baseline_ml"),
+        "checked_at_utc": now_utc(),
         "check_status": "failed",
         "change_detected": False,
         "change_type": "check_failed",
@@ -80,27 +89,39 @@ def monitor_airport(airport, previous):
 
     try:
         response = requests.get(
-            airport["url"],
+            url,
             headers={
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
-                "Accept-Language": "en-GB,en;q=0.9",
-                "Accept-Encoding": "gzip, deflate"
+                "User-Agent": (
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) "
+                    "Chrome/131.0.0.0 Safari/537.36"
+                ),
+                "Accept": (
+                    "text/html,application/xhtml+xml,"
+                    "application/xml;q=0.9,*/*;q=0.8"
+                ),
+                "Accept-Language": "en-GB,en;q=0.9"
             },
             timeout=30
         )
 
         response.raise_for_status()
 
-        content_type = response.headers.get("Content-Type", "")
+        content_type = response.headers.get(
+            "Content-Type", ""
+        )
 
         if "html" not in content_type.lower():
-            raise ValueError("Website did not return HTML content")
+            raise ValueError(
+                "Website did not return HTML content"
+            )
 
         page_text = clean_page(response.text)
 
         if len(page_text) < 200:
-            raise ValueError("Website returned too little readable page text")
+            raise ValueError(
+                "Website returned too little readable page text"
+            )
 
         content_hash = hashlib.sha256(
             page_text.encode("utf-8")
@@ -109,14 +130,19 @@ def monitor_airport(airport, previous):
         if previous_hash is None:
             change_type = "baseline_created"
             change_detected = False
+
         elif content_hash != previous_hash:
             change_type = "page_content_changed"
             change_detected = True
+
         else:
             change_type = "no_change"
             change_detected = False
 
-        snapshot_file.write_text(page_text, encoding="utf-8")
+        snapshot_file.write_text(
+            page_text,
+            encoding="utf-8"
+        )
 
         result.update({
             "check_status": "success",
@@ -145,6 +171,10 @@ def main():
     DATA_DIR.mkdir(exist_ok=True)
     SNAPSHOT_DIR.mkdir(exist_ok=True)
 
+    # Load the airport list from the structured information file.
+    airports = load_airports()
+
+    # Load previous monitoring results.
     if STATUS_FILE.exists():
         try:
             old_data = json.loads(
@@ -162,18 +192,19 @@ def main():
 
     results = []
 
-    for airport in AIRPORTS:
-        print(f"Checking {airport['name']}...")
+    for airport in airports:
+        name = airport["airport"]
 
-        previous = previous_results.get(
-            airport["name"], {}
-        )
+        print(f"Checking {name}...")
+
+        previous = previous_results.get(name, {})
 
         result = monitor_airport(airport, previous)
+
         results.append(result)
 
         print(
-            f"{airport['name']}: "
+            f"{name}: "
             f"{result['check_status']} - "
             f"{result['change_type']}"
         )
