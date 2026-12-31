@@ -1,6 +1,6 @@
 Airport: Gatwick
 Category: Large electronics and screening
-Extracted at UTC: 2026-12-31T15:25:31.194522+00:00
+Extracted at UTC: 2026-12-31T15:28:20.520111+00:00
 Passages found: 12
 
 asket If you want to keep these products, please complete your current booking and checkout before starting a new search. Do you wish to checkout? Please note that starting a new search will remove the existing products currently in your basket: Yes, checkout No, remove Security is our top priority A key part of the security process is making sure our passengers do not take on board prohibited items and that we ensure the safety of all passenger
