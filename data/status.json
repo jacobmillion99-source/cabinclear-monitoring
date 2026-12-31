@@ -1,20 +1,20 @@
 {
-  "generated_at_utc": "2026-12-31T15:49:03.523132+00:00",
+  "generated_at_utc": "2026-12-31T16:10:23.680539+00:00",
   "airports": [
     {
       "airport": "Gatwick",
       "url": "https://www.gatwickairport.com/passenger-guides/security.html",
       "baseline_ml": 2000,
-      "checked_at_utc": "2026-12-31T15:48:50.961174+00:00",
+      "checked_at_utc": "2026-12-31T16:10:11.693280+00:00",
       "check_status": "success",
       "change_detected": false,
       "change_type": "no_change",
       "content_hash": "992d82588748d2ecb5bcb566ebd65b9a02e3333b9421cb3ea0420559b1cd8ac1",
       "extraction": {
-        "liquids_passages": 9,
-        "large_electronics_passages": 3,
-        "liquids_file": "data/extracted/gatwick_liquids.txt",
-        "large_electronics_file": "data/extracted/gatwick_large_electronics.txt"
+        "liquids_passages": 18,
+        "large_electronics_passages": 5,
+        "liquids_file": "data/extracted/gatwick_liquids_rules_v2.txt",
+        "large_electronics_file": "data/extracted/gatwick_large_electronics_rules_v2.txt"
       },
       "error": null
     },
@@ -22,16 +22,16 @@
       "airport": "Heathrow",
       "url": "https://www.heathrow.com/at-the-airport/security-and-baggage/hand-baggage-and-liquids#liquids",
       "baseline_ml": 2000,
-      "checked_at_utc": "2026-12-31T15:48:53.569074+00:00",
+      "checked_at_utc": "2026-12-31T16:10:14.252574+00:00",
       "check_status": "success",
       "change_detected": false,
       "change_type": "no_change",
       "content_hash": "755acd1a487550260822516a3c52814804420c143d889a7dc52669c0d45bf350",
       "extraction": {
-        "liquids_passages": 7,
-        "large_electronics_passages": 3,
-        "liquids_file": "data/extracted/heathrow_liquids.txt",
-        "large_electronics_file": "data/extracted/heathrow_large_electronics.txt"
+        "liquids_passages": 14,
+        "large_electronics_passages": 7,
+        "liquids_file": "data/extracted/heathrow_liquids_rules_v2.txt",
+        "large_electronics_file": "data/extracted/heathrow_large_electronics_rules_v2.txt"
       },
       "error": null
     },
@@ -39,16 +39,16 @@
       "airport": "Stansted",
       "url": "https://www.stanstedairport.com/help/security/",
       "baseline_ml": 100,
-      "checked_at_utc": "2026-12-31T15:48:56.953050+00:00",
+      "checked_at_utc": "2026-12-31T16:10:16.773361+00:00",
       "check_status": "success",
       "change_detected": false,
       "change_type": "no_change",
       "content_hash": "03a74371c4c0b42998ec6b61cc01816d0e919b622826a4a31af16b3d2538f327",
       "extraction": {
-        "liquids_passages": 6,
-        "large_electronics_passages": 6,
-        "liquids_file": "data/extracted/stansted_liquids.txt",
-        "large_electronics_file": "data/extracted/stansted_large_electronics.txt"
+        "liquids_passages": 25,
+        "large_electronics_passages": 8,
+        "liquids_file": "data/extracted/stansted_liquids_rules_v2.txt",
+        "large_electronics_file": "data/extracted/stansted_large_electronics_rules_v2.txt"
       },
       "error": null
     },
@@ -56,16 +56,16 @@
       "airport": "Manchester",
       "url": "https://www.manchesterairport.co.uk/help/security/",
       "baseline_ml": 100,
-      "checked_at_utc": "2026-12-31T15:48:59.168400+00:00",
+      "checked_at_utc": "2026-12-31T16:10:19.168568+00:00",
       "check_status": "success",
       "change_detected": false,
       "change_type": "no_change",
       "content_hash": "1e95a19cc4b06aebc57c475a6cadd8e3b6b08e4db4bb202b910f33a2d2b70180",
       "extraction": {
-        "liquids_passages": 6,
-        "large_electronics_passages": 6,
-        "liquids_file": "data/extracted/manchester_liquids.txt",
-        "large_electronics_file": "data/extracted/manchester_large_electronics.txt"
+        "liquids_passages": 24,
+        "large_electronics_passages": 8,
+        "liquids_file": "data/extracted/manchester_liquids_rules_v2.txt",
+        "large_electronics_file": "data/extracted/manchester_large_electronics_rules_v2.txt"
       },
       "error": null
     },
@@ -73,7 +73,7 @@
       "airport": "Edinburgh",
       "url": "https://www.edinburghairport.com/prepare/airport-security/liquids-food-items-electricals",
       "baseline_ml": 2000,
-      "checked_at_utc": "2026-12-31T15:49:01.427961+00:00",
+      "checked_at_utc": "2026-12-31T16:10:21.586792+00:00",
       "check_status": "failed",
       "change_detected": false,
       "change_type": "check_failed",
@@ -81,8 +81,8 @@
       "extraction": {
         "liquids_passages": null,
         "large_electronics_passages": null,
-        "liquids_file": "data/extracted/edinburgh_liquids.txt",
-        "large_electronics_file": "data/extracted/edinburgh_large_electronics.txt"
+        "liquids_file": "data/extracted/edinburgh_liquids_rules_v2.txt",
+        "large_electronics_file": "data/extracted/edinburgh_large_electronics_rules_v2.txt"
       },
       "error": "HTTP error: 403 Client Error: Forbidden for url: https://www.edinburghairport.com/prepare/airport-security/liquids-food-items-electricals"
     }

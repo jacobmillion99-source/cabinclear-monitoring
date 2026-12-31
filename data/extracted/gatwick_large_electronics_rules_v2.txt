@@ -1,0 +1,22 @@
+Airport: Gatwick
+Category: Large electronics and screening
+Extracted at UTC: 2026-12-31T16:10:12.251784+00:00
+Passages found: 5
+
+We've also included advice about specific items such as baby milk, medicines and electrical items.
+
+--- PASSAGE ---
+
+All other liquids can stay inside your hand luggage when passing through security.
+
+--- PASSAGE ---
+
+These toiletries include creams, gels, pastes, sprays and aerosols Your laptop, iPad, Kindle and any other large electrical items can also be left inside your hand luggage, there is no need to remove these items from your bag to be screened Remove coats, jackets and belts.
+
+--- PASSAGE ---
+
+Electrical items At security checkpoints you may be asked to remove MP3 and CD players, portable DVD players, tablets and laptops from your luggage to be screened separately.
+
+--- PASSAGE ---
+
+Portable electronic devices containing Lithium-ion batteries with a Watt-hour rating exceeding 100 Wh, but not exceeding 160 Wh, can be taken in either hand or hold luggage.
