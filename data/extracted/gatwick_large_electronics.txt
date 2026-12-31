@@ -1,11 +1,7 @@
 Airport: Gatwick
 Category: Large electronics and screening
-Extracted at UTC: 2026-12-31T15:28:20.520111+00:00
-Passages found: 12
-
-asket If you want to keep these products, please complete your current booking and checkout before starting a new search. Do you wish to checkout? Please note that starting a new search will remove the existing products currently in your basket: Yes, checkout No, remove Security is our top priority A key part of the security process is making sure our passengers do not take on board prohibited items and that we ensure the safety of all passenger
-
---- PASSAGE ---
+Extracted at UTC: 2026-12-31T15:33:12.335881+00:00
+Passages found: 3
 
 in place at all UK airports so we've pulled together some guidance on how to prepare for security and what you can and can't take through. We've also included advice about specific items such as baby milk, medicines and electrical items. Making sure passengers only bring appropriate items on board their flight is one of our biggest responsibilities. Please follow this advice to ensure your journey through security is as smooth as possible: Have your bo
 
@@ -15,36 +11,4 @@ these still need to be emptied prior to going through security. All other liquid
 
 --- PASSAGE ---
 
-urity screening Hold luggage guidance Hold luggage refers to the bags that are checked in and stored in the hold of the plane. We recommend you put all you can in your hold luggage. You’ll have less to carry through the terminal, and it will be much quicker and easier to get through security. There are several items you can carry in hold luggage that you are not allowed to carry on board with you in your hand luggage. These include: Liquids, cr
-
---- PASSAGE ---
-
-advance. Family and assistance lanes If you would like help through security, please go to the Assisted Travel welcome desk in the check-in area. A member of the team will accompany you through the family and assistance security lane. You’re also welcome to use this dedicated security lane to take this part of the journey without assistance. A member of our team will be able to advise you on the best route through security. The family and assistance lane has a wider gate for wheelchairs and buggies. Our c
-
---- PASSAGE ---
-
-bout travelling with a hidden disability . Detailed accessibility guides for security We have also partnered with AccessAble, the UK’s leading accessibility information provider, to create detailed access guides for our terminals. The guides include information about the route through security to help you plan your journey. Detailed access guides for North Terminal departures Detailed access guides for South Terminal departures Find our full detailed access guides by clicking on the button below. Guidance for specific items Security is important in air travel. Making sure passengers only bring appropriate items on board is one of ou
-
---- PASSAGE ---
-
-ies. Below you can find specific information on different items to help you understand how much to bring and where to pack them. Baby milk and products You can carry all baby food and liquid in your hold luggage with no restrictions. Baby food and liquid can also be carried in your hand luggage but are subject to some restrictions. These include: Baby milk and sterilised water You can carry what you need for your journey, in individual containers that must not exceed two litres in size. These may be subject to extra screening by security. Expres
-
---- PASSAGE ---
-
 doctor’s letters or prescriptions if you are carrying them in your hand luggage. You'll need to lift your child out of their pushchair, pram or buggy during X-ray checks. You can take infants’ car seats onto the plane. Electrical items At security checkpoints you may be asked to remove MP3 and CD players, portable DVD players, tablets and laptops from your luggage to be screened separately. Digital cameras and mobile phones can stay in your hand luggage or jacket to be X-rayed. You can also bring gas hair tongs, but you cannot carry spare gas refills in either your hold or hand luggage. Portable electronic devices containing Lithium-ion batteries with a Watt-hour rating exceeding 100 Wh, but not exceeding 160 Wh, can be taken in either hand or hold luggage. No more than two spare batteries may be carried in hand luggage only. The
-
---- PASSAGE ---
-
-ogue photographic film is susceptible to damage from X-rays. To ensure image quality is preserved, we advise passengers to avoid placing analogue film in X-ray machines. Instead, please speak to a member of staff on the security lane where an alternative screening method will be provided, that meets security requirements while protecting your photographic materials. Smoking materials Cigarettes and other tobacco products are all allowed in hand lugg
-
---- PASSAGE ---
-
-will be asked to leave any additional lighters at the security point. Matches and lighters are not allowed in hand or checked-in luggage and e-cigarettes are banned from hold luggage. Smoking is not permitted inside the terminal building. We recommend you check with your airline if you are unsure whether you can travel with any of these other, more specific items. Hat boxes, sports equipment and wedding dresses all constitute an item of hand luggage. However, these must fit within your airline's size and weight restrictions. Drones can be carried in your hand luggage if you meet your airline's size and weight restrictions for hand luggage. You will need to notify the airline that you are carrying the batteries. Ashes can be taken in your hand luggage or hold luggage and they must be packed in a sealed outer box or case. To comply with r
-
---- PASSAGE ---
-
-allow hoverboards in the hold. Biometric ID At present, London Gatwick does not process any Biometric data in relation to passenger identification through the Common Travel Area as our flight connections service is not currently operating. However this privacy policy will provide information about the biometric processing which takes place when the flight connections are running again. The passenger identification process for boarding a domesti
-
---- PASSAGE ---
-
-s the primary identification) On the use of facial recognition at the airport we are acting under a published order of the Home Office (Written Notice – Designating the Immigration Control Area Specifying Conditions and Restrictions to be Observed in a Control Area – Immigration Act 1971 Schedule 2 Paragraph 26(3)), the “Written Notice”. *Common Travel Area (CTA) countries are the UK, Ireland, Isle of Man and Channel Islands. How long are biometri
