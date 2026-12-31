@@ -1,6 +1,6 @@
 Airport: Manchester
 Category: Liquids and liquids screening
-Extracted at UTC: 2026-12-31T16:10:19.585971+00:00
+Extracted at UTC: 2026-12-31T16:24:30.167248+00:00
 Passages found: 24
 
 List Filter Liquids Electrical items You can pack liquids, gels, and aerosols under 100ml each in your hand luggage.
