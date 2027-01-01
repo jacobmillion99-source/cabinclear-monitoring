@@ -655,13 +655,13 @@ def monitor_airport(airport, previous):
         
         automated_findings = extract_automated_findings(page_text)
 
-automated_findings["clean_proposed_rules"] = {
-    "large_electronics": extract_clean_electronics_rules(
-        automated_findings
-    )
-}
+        automated_findings["clean_proposed_rules"] = {
+            "large_electronics": extract_clean_electronics_rules(
+                automated_findings
+            )
+        }
 
-save_automated_findings(airport["airport"], automated_findings)
+        save_automated_findings(airport["airport"], automated_findings)
 
         # Compare against the new extraction baselines.
         record_passage_change(
