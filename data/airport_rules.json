@@ -10,7 +10,9 @@
       "large_electronics": null,
       "temporary_rules": null,
       "source": "https://www.gatwickairport.com/passenger-guides/security.html",
-      "verification": "awaiting_review"
+      "verification": "awaiting_review",
+      "last_verified": null,
+      "verified_by": null
     },
     {
       "airport": "Heathrow",
@@ -21,7 +23,9 @@
       "large_electronics": null,
       "temporary_rules": null,
       "source": "https://www.heathrow.com/at-the-airport/security-and-baggage/hand-baggage-and-liquids#liquids",
-      "verification": "awaiting_review"
+      "verification": "awaiting_review",
+      "last_verified": null,
+      "verified_by": null
     },
     {
       "airport": "Stansted",
@@ -32,7 +36,9 @@
       "large_electronics": null,
       "temporary_rules": null,
       "source": "https://www.stanstedairport.com/help/security/",
-      "verification": "awaiting_review"
+      "verification": "awaiting_review",
+      "last_verified": null,
+      "verified_by": null
     },
     {
       "airport": "Manchester",
@@ -43,7 +49,9 @@
       "large_electronics": null,
       "temporary_rules": null,
       "source": "https://www.manchesterairport.co.uk/help/security/",
-      "verification": "awaiting_review"
+      "verification": "awaiting_review",
+      "last_verified": null,
+      "verified_by": null
     },
     {
       "airport": "Edinburgh",
@@ -54,7 +62,9 @@
       "large_electronics": null,
       "temporary_rules": null,
       "source": "https://www.edinburghairport.com/prepare/airport-security/liquids-food-items-electricals",
-      "verification": "awaiting_review"
+      "verification": "awaiting_review",
+      "last_verified": null,
+      "verified_by": null
     }
   ]
 }
