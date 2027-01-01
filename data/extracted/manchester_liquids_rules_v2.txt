@@ -1,7 +1,7 @@
 Airport: Manchester
 Category: Liquids and liquids screening
-Extracted at UTC: 2027-01-01T12:14:25.357485+00:00
-Passages found: 24
+Extracted at UTC: 2027-01-01T12:17:08.583487+00:00
+Passages found: 25
 
 List Filter Liquids Electrical items You can pack liquids, gels, and aerosols under 100ml each in your hand luggage.
 
@@ -63,7 +63,7 @@ However, you may only carry through security the quantity of liquid medication t
 
 --- PASSAGE ---
 
-Â World Duty Free You can take liquids bought at World Duty Free onto your plane (such as World Duty Free perfume), or through Security that have been purchased at another Airport provided that: Â The items are sealed inside a transparent bag at the point of purchase Â The receipt for the items is sealed in the transparent bag and visible, showing it was purchased within 24 hours Â The bag must not be opened until you reach your final destination Â Hand luggage Electrical items can be left in your hand luggage for the Security search - you can find a list of examples at the top of the page.
+Â World Duty Free You can take liquids bought at World Duty Free onto your plane (such as World Duty Free perfume), or through Security that have been purchased at another Airport provided that: Â The items are sealed inside a transparent bag at the point of purchase Â The receipt for the items is sealed in the transparent bag and visible, showing it was purchased within 24 hours Â The bag must not be opened until you reach your final destination Â Hand luggage Electrical items can be left in your hand luggage for the Security search -
 
 --- PASSAGE ---
 
@@ -95,4 +95,8 @@ Hand luggage Hold luggage Hand luggage Hold luggage Breast milk Yes (in containe
 
 --- PASSAGE ---
 
-Please see the CAA and GOV.UK websites for an exhaustive list of prohibited items Acid Bows/crossbows and arrows Work tools, including those with a blade or shaft of more than 6cm Catapults and slingshots Darts Explosives Gas cartridges, or gas cartridge re-fills Hammers, nails, and screwdrivers Hypodermic syringes (unless supported by medical evidence) Knives with blades more than 6cm Lighter fuel Lighter top-up fuel (passengers are allowed to carry one disposable lighter in a clear re-sealable plastic bag) Mercury Paint* Razor blades Scissors - specifically, blades measuring greater than 6cm in length Sporting bats Guns, including toy or replica guns (plastic or metal) Umbrellas - unless foldable *Artists' acrylic, oil or watercolour paint is permitted, if the individual container contains no more than 100ml.
+Please see the CAA and GOV.UK websites for an exhaustive list of prohibited items Acid Bows/crossbows and arrows Work tools, including those with a blade or shaft of more than 6cm Catapults and slingshots Darts Explosives Gas cartridges, or gas cartridge re-fills Hammers, nails, and screwdrivers Hypodermic syringes (unless supported by medical evidence) Knives with blades more than 6cm Lighter fuel Lighter top-up fuel (passengers are allowed to carry one disposable lighter in a clear re-sealable plastic bag) Mercury Paint* Razor blades Scissors -
+
+--- PASSAGE ---
+
+unless foldable *Artists' acrylic, oil or watercolour paint is permitted, if the individual container contains no more than 100ml.

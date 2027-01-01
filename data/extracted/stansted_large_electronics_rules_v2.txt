@@ -1,6 +1,6 @@
 Airport: Stansted
 Category: Large electronics and screening
-Extracted at UTC: 2027-01-01T12:14:22.949148+00:00
+Extracted at UTC: 2027-01-01T12:17:06.189416+00:00
 Passages found: 8
 
 List Filter Liquids Electrical Items Please remember that liquids carried in containers larger than 100ml may be removed during security screening .
@@ -23,7 +23,7 @@ Liquids Electrical items Luggage Medical equipment Travelling with children Diet
 
 --- PASSAGE ---
 
-Â World Duty Free You can take liquids bought at World Duty Free onto your plane (such as World Duty Free perfume), or through Security that have been purchased at another Airport provided that: Â The items are sealed inside a transparent bag at the point of purchase Â The receipt for the items is sealed in the transparent bag and visible, showing it was purchased within 24 hours Â The bag must not be opened until you reach your final destination Â Hand luggage Electrical items can be left in your hand luggage for the Security search - you can find a list of examples at the top of the page.
+Â World Duty Free You can take liquids bought at World Duty Free onto your plane (such as World Duty Free perfume), or through Security that have been purchased at another Airport provided that: Â The items are sealed inside a transparent bag at the point of purchase Â The receipt for the items is sealed in the transparent bag and visible, showing it was purchased within 24 hours Â The bag must not be opened until you reach your final destination Â Hand luggage Electrical items can be left in your hand luggage for the Security search -
 
 --- PASSAGE ---
 

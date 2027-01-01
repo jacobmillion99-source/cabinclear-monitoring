@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2027-01-01T12:14:29.459383+00:00",
+  "generated_at_utc": "2027-01-01T12:17:12.682574+00:00",
   "airports": [
     {
       "airport": "Gatwick",
       "url": "https://www.gatwickairport.com/passenger-guides/security.html",
       "baseline_ml": 2000,
-      "checked_at_utc": "2027-01-01T12:14:16.836339+00:00",
+      "checked_at_utc": "2027-01-01T12:17:01.108706+00:00",
       "check_status": "success",
       "change_detected": false,
       "change_type": "no_change",
@@ -22,7 +22,7 @@
       "airport": "Heathrow",
       "url": "https://www.heathrow.com/at-the-airport/security-and-baggage/hand-baggage-and-liquids#liquids",
       "baseline_ml": 2000,
-      "checked_at_utc": "2027-01-01T12:14:19.438161+00:00",
+      "checked_at_utc": "2027-01-01T12:17:03.593128+00:00",
       "check_status": "success",
       "change_detected": false,
       "change_type": "no_change",
@@ -39,13 +39,13 @@
       "airport": "Stansted",
       "url": "https://www.stanstedairport.com/help/security/",
       "baseline_ml": 100,
-      "checked_at_utc": "2027-01-01T12:14:22.475650+00:00",
+      "checked_at_utc": "2027-01-01T12:17:05.913971+00:00",
       "check_status": "success",
       "change_detected": false,
       "change_type": "no_change",
       "content_hash": "03a74371c4c0b42998ec6b61cc01816d0e919b622826a4a31af16b3d2538f327",
       "extraction": {
-        "liquids_passages": 25,
+        "liquids_passages": 26,
         "large_electronics_passages": 8,
         "liquids_file": "data/extracted/stansted_liquids_rules_v2.txt",
         "large_electronics_file": "data/extracted/stansted_large_electronics_rules_v2.txt"
@@ -56,13 +56,13 @@
       "airport": "Manchester",
       "url": "https://www.manchesterairport.co.uk/help/security/",
       "baseline_ml": 100,
-      "checked_at_utc": "2027-01-01T12:14:24.950232+00:00",
+      "checked_at_utc": "2027-01-01T12:17:08.190194+00:00",
       "check_status": "success",
       "change_detected": false,
       "change_type": "no_change",
       "content_hash": "1e95a19cc4b06aebc57c475a6cadd8e3b6b08e4db4bb202b910f33a2d2b70180",
       "extraction": {
-        "liquids_passages": 24,
+        "liquids_passages": 25,
         "large_electronics_passages": 8,
         "liquids_file": "data/extracted/manchester_liquids_rules_v2.txt",
         "large_electronics_file": "data/extracted/manchester_large_electronics_rules_v2.txt"
@@ -73,7 +73,7 @@
       "airport": "Edinburgh",
       "url": "https://www.edinburghairport.com/prepare/airport-security/liquids-food-items-electricals",
       "baseline_ml": 2000,
-      "checked_at_utc": "2027-01-01T12:14:27.358699+00:00",
+      "checked_at_utc": "2027-01-01T12:17:10.584496+00:00",
       "check_status": "failed",
       "change_detected": false,
       "change_type": "check_failed",
