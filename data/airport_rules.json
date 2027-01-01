@@ -12,7 +12,13 @@
       "source": "https://www.gatwickairport.com/passenger-guides/security.html",
       "verification": "awaiting_review",
       "last_verified": null,
-      "verified_by": null
+      "verified_by": null,
+      "liquids_verification": "awaiting_review",
+      "liquids_last_verified": null,
+      "liquids_verified_by": null,
+      "electronics_verification": "awaiting_review",
+      "electronics_last_verified": null,
+      "electronics_verified_by": null
     },
     {
       "airport": "Heathrow",
@@ -25,7 +31,13 @@
       "source": "https://www.heathrow.com/at-the-airport/security-and-baggage/hand-baggage-and-liquids#liquids",
       "verification": "awaiting_review",
       "last_verified": null,
-      "verified_by": null
+      "verified_by": null,
+      "liquids_verification": "awaiting_review",
+      "liquids_last_verified": null,
+      "liquids_verified_by": null,
+      "electronics_verification": "awaiting_review",
+      "electronics_last_verified": null,
+      "electronics_verified_by": null
     },
     {
       "airport": "Stansted",
@@ -38,7 +50,13 @@
       "source": "https://www.stanstedairport.com/help/security/",
       "verification": "awaiting_review",
       "last_verified": null,
-      "verified_by": null
+      "verified_by": null,
+      "liquids_verification": "awaiting_review",
+      "liquids_last_verified": null,
+      "liquids_verified_by": null,
+      "electronics_verification": "awaiting_review",
+      "electronics_last_verified": null,
+      "electronics_verified_by": null
     },
     {
       "airport": "Manchester",
@@ -51,7 +69,13 @@
       "source": "https://www.manchesterairport.co.uk/help/security/",
       "verification": "awaiting_review",
       "last_verified": null,
-      "verified_by": null
+      "verified_by": null,
+      "liquids_verification": "awaiting_review",
+      "liquids_last_verified": null,
+      "liquids_verified_by": null,
+      "electronics_verification": "awaiting_review",
+      "electronics_last_verified": null,
+      "electronics_verified_by": null
     },
     {
       "airport": "Edinburgh",
@@ -64,7 +88,13 @@
       "source": "https://www.edinburghairport.com/prepare/airport-security/liquids-food-items-electricals",
       "verification": "awaiting_review",
       "last_verified": null,
-      "verified_by": null
+      "verified_by": null,
+      "liquids_verification": "awaiting_review",
+      "liquids_last_verified": null,
+      "liquids_verified_by": null,
+      "electronics_verification": "awaiting_review",
+      "electronics_last_verified": null,
+      "electronics_verified_by": null
     }
   ]
 }
