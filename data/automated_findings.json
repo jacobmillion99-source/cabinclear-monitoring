@@ -1,7 +1,7 @@
 {
   "airports": {
     "Gatwick": {
-      "collected_at_utc": "2027-01-01T12:17:01.591521+00:00",
+      "collected_at_utc": "2027-01-01T12:51:42.575402+00:00",
       "findings": {
         "liquids_allowance": [
           "Your passport is not required at security Liquids can now be brought through security in containers of up to two litres, provided they are not in metal or double walled containers, these still need to be emptied prior to going through security.",
@@ -30,11 +30,14 @@
         "terminal_applicability": [
           "You’ll have less to carry through the terminal, and it will be much quicker and easier to get through security.",
           "Detailed accessibility guides for security We have also partnered with AccessAble, the UK’s leading accessibility information provider, to create detailed access guides for our terminals."
-        ]
+        ],
+        "clean_proposed_rules": {
+          "large_electronics": []
+        }
       }
     },
     "Heathrow": {
-      "collected_at_utc": "2027-01-01T12:17:03.912293+00:00",
+      "collected_at_utc": "2027-01-01T12:51:45.932233+00:00",
       "findings": {
         "liquids_allowance": [
           "You can take up to two pieces of hand baggage through security Liquids in containers of up to 2 litres can stay inside your cabin bag Leave laptops, tablets and other large electronic devices in your bag Empty reusable metal or insulated bottles before security.",
@@ -55,11 +58,14 @@
         "large_electronics": [],
         "terminal_applicability": [
           "This applies at Terminals 2, 3, 4 and 5."
-        ]
+        ],
+        "clean_proposed_rules": {
+          "large_electronics": []
+        }
       }
     },
     "Stansted": {
-      "collected_at_utc": "2027-01-01T12:17:06.187376+00:00",
+      "collected_at_utc": "2027-01-01T12:51:48.385024+00:00",
       "findings": {
         "liquids_allowance": [
           "List Filter Liquids Electrical Items Please remember that liquids carried in containers larger than 100ml may be removed during security screening .",
@@ -82,11 +88,17 @@
           "Drinks Water, other drinks Food Items Jam, soup, etc Cosmetics Make-up, moisturiser Toiletries Toothpaste, shower gel, suncream, shaving foam Fragrances Perfume, aftershave, aerosols (deodorant) Medical Inhaler, contact lens solution Electrical items can be left in your hand luggage for the security search.",
           "Â World Duty Free You can take liquids bought at World Duty Free onto your plane (such as World Duty Free perfume), or through Security that have been purchased at another Airport provided that: Â The items are sealed inside a transparent bag at the point of purchase Â The receipt for the items is sealed in the transparent bag and visible, showing it was purchased within 24 hours Â The bag must not be opened until you reach your final destination Â Hand luggage Electrical items can be left in your hand luggage for the Security search - you can find a list of examples at the top of the page."
         ],
-        "terminal_applicability": []
+        "terminal_applicability": [],
+        "clean_proposed_rules": {
+          "large_electronics": [
+            "Electrical items can be left in your hand luggage for the security search",
+            "Electrical items can be left in your hand luggage for the Security search"
+          ]
+        }
       }
     },
     "Manchester": {
-      "collected_at_utc": "2027-01-01T12:17:08.581227+00:00",
+      "collected_at_utc": "2027-01-01T12:51:50.727287+00:00",
       "findings": {
         "liquids_allowance": [
           "List Filter Liquids Electrical items You can pack liquids, gels, and aerosols under 100ml each in your hand luggage.",
@@ -110,7 +122,13 @@
           "Drinks Water, other drinks Food items Jam, soup, etc Cosmetics Make-up, moisturiser Toiletries Toothpaste, shower gel, suncream, shaving foam Fragrances Perfume, aftershave, aerosols (deodorant) Medical Inhaler, contact lens solution Electrical items can be left in your hand luggage for the security search.",
           "Â World Duty Free You can take liquids bought at World Duty Free onto your plane (such as World Duty Free perfume), or through Security that have been purchased at another Airport provided that: Â The items are sealed inside a transparent bag at the point of purchase Â The receipt for the items is sealed in the transparent bag and visible, showing it was purchased within 24 hours Â The bag must not be opened until you reach your final destination Â Hand luggage Electrical items can be left in your hand luggage for the Security search - you can find a list of examples at the top of the page."
         ],
-        "terminal_applicability": []
+        "terminal_applicability": [],
+        "clean_proposed_rules": {
+          "large_electronics": [
+            "Electrical items can be left in your hand luggage for the security search",
+            "Electrical items can be left in your hand luggage for the Security search"
+          ]
+        }
       }
     }
   }
