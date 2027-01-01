@@ -434,10 +434,8 @@ def record_electronics_conflict(airport_name, source_url, passages):
 
 def extract_automated_findings(page_text):
     """
-    Collect evidence about liquids rules from the airport page.
-
-    This function extracts relevant sentences. It does not approve
-    rules or change manually verified airport records.
+    Collect relevant airport security rule evidence.
+    This extracts candidate evidence only. It does not verify or approve rules.
     """
 
     sentences = re.split(r"(?<=[.!?])\s+", page_text)
@@ -446,59 +444,74 @@ def extract_automated_findings(page_text):
         "liquids_allowance": [],
         "liquids_screening": [],
         "container_restrictions": [],
+        "large_electronics": [],
         "terminal_applicability": []
     }
 
     allowance_terms = [
-        "ml", "millilitre", "milliliter",
-        "litre", "liter", "litres", "liters"
+        "100ml", "100 ml", "100 millilitre",
+        "100 milliliter", "2 litre", "2 liter",
+        "two litres", "two liters", "2000ml",
+        "2000 ml", "2000ml", "two litres"
     ]
 
     screening_terms = [
-        "remain in", "stay inside", "left inside",
-        "remove from", "take out", "screening",
-        "security tray", "cabin baggage", "hand luggage"
+        "remain in your hand luggage",
+        "stay inside your hand luggage",
+        "remain inside your cabin bag",
+        "stay inside your cabin bag",
+        "can be left in your hand luggage",
+        "can stay inside your cabin bag",
+        "must be removed from your bag",
+        "remove liquids from your bag"
     ]
 
     container_terms = [
         "metal bottle", "metal container",
         "insulated bottle", "insulated container",
         "double-walled", "double walled",
-        "reusable bottle"
+        "reusable metal bottle"
     ]
 
-    terminal_terms = [
-        "terminal", "terminals", "terminal 1",
-        "terminal 2", "terminal 3", "terminal 4",
-        "terminal 5"
+    electronics_terms = [
+        "laptop", "laptops", "tablet", "tablets",
+        "large electronic", "electrical items",
+        "remove electronic", "remove your laptop",
+        "leave laptops", "leave electronics"
     ]
 
     for sentence in sentences:
         sentence = " ".join(sentence.split())
 
-        if not sentence:
+        if not sentence or len(sentence) > 700:
             continue
 
         lower = sentence.lower()
 
+        # Ordinary liquids allowance evidence.
         if any(term in lower for term in allowance_terms):
             if any(word in lower for word in [
-                "liquid", "container", "bottle", "ml",
-                "litre", "liter"
+                "liquid", "container", "bottle", "security"
             ]):
                 findings["liquids_allowance"].append(sentence)
 
+        # Liquids screening evidence.
         if any(term in lower for term in screening_terms):
-            if any(word in lower for word in [
-                "liquid", "bottle", "bag", "hand luggage",
-                "cabin baggage", "security", "screening"
-            ]):
-                findings["liquids_screening"].append(sentence)
+            findings["liquids_screening"].append(sentence)
 
+        # Special container restrictions.
         if any(term in lower for term in container_terms):
             findings["container_restrictions"].append(sentence)
 
-        if any(term in lower for term in terminal_terms):
+        # Large electronics evidence.
+        if any(term in lower for term in electronics_terms):
+            findings["large_electronics"].append(sentence)
+
+        # Only retain terminal references that also mention a rule.
+        if "terminal" in lower and any(word in lower for word in [
+            "liquid", "security", "screening", "electronic",
+            "laptop", "rule", "applies"
+        ]):
             findings["terminal_applicability"].append(sentence)
 
     # Remove duplicate sentences while preserving their order.
