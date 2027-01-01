@@ -1,6 +1,6 @@
 Airport: Stansted
 Category: Large electronics and screening
-Extracted at UTC: 2027-01-01T11:40:13.607240+00:00
+Extracted at UTC: 2027-01-01T12:07:55.361544+00:00
 Passages found: 8
 
 List Filter Liquids Electrical Items Please remember that liquids carried in containers larger than 100ml may be removed during security screening .

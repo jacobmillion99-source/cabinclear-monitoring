@@ -1,6 +1,6 @@
 Airport: Gatwick
 Category: Liquids and liquids screening
-Extracted at UTC: 2027-01-01T11:40:07.533255+00:00
+Extracted at UTC: 2027-01-01T12:07:49.765759+00:00
 Passages found: 18
 
 Your passport is not required at security Liquids can now be brought through security in containers of up to two litres, provided they are not in metal or double walled containers, these still need to be emptied prior to going through security.
