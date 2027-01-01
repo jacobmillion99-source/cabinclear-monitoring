@@ -17,6 +17,7 @@ EXTRACTED_DIR = DATA_DIR / "extracted"
 STATUS_FILE = DATA_DIR / "status.json"
 RULES_FILE = DATA_DIR / "airport_rules.json"
 REVIEW_FILE = DATA_DIR / "review_queue.json"
+FINDINGS_FILE = DATA_DIR / "automated_findings.json"
 
 
 # These terms identify relevant website sentences.
@@ -219,6 +220,32 @@ def read_previous_passages(file_path):
     return " ".join(content.split())
 
 
+def save_automated_findings(airport_name, findings):
+    """
+    Save automatically extracted evidence separately.
+    This never changes manually verified airport rules.
+    """
+
+    if FINDINGS_FILE.exists():
+        try:
+            with open(FINDINGS_FILE, "r", encoding="utf-8") as file:
+                all_findings = json.load(file)
+        except (json.JSONDecodeError, OSError):
+            all_findings = {"airports": {}}
+    else:
+        all_findings = {"airports": {}}
+
+    all_findings.setdefault("airports", {})
+
+    all_findings["airports"][airport_name] = {
+        "collected_at_utc": now_utc(),
+        "findings": findings
+    }
+
+    with open(FINDINGS_FILE, "w", encoding="utf-8") as file:
+        json.dump(all_findings, file, indent=2, ensure_ascii=False)
+
+
 def record_passage_change(
     airport_name,
     source_url,
@@ -405,6 +432,83 @@ def record_electronics_conflict(airport_name, source_url, passages):
     )
 
 
+def extract_automated_findings(page_text):
+    """
+    Collect evidence about liquids rules from the airport page.
+
+    This function extracts relevant sentences. It does not approve
+    rules or change manually verified airport records.
+    """
+
+    sentences = re.split(r"(?<=[.!?])\s+", page_text)
+
+    findings = {
+        "liquids_allowance": [],
+        "liquids_screening": [],
+        "container_restrictions": [],
+        "terminal_applicability": []
+    }
+
+    allowance_terms = [
+        "ml", "millilitre", "milliliter",
+        "litre", "liter", "litres", "liters"
+    ]
+
+    screening_terms = [
+        "remain in", "stay inside", "left inside",
+        "remove from", "take out", "screening",
+        "security tray", "cabin baggage", "hand luggage"
+    ]
+
+    container_terms = [
+        "metal bottle", "metal container",
+        "insulated bottle", "insulated container",
+        "double-walled", "double walled",
+        "reusable bottle"
+    ]
+
+    terminal_terms = [
+        "terminal", "terminals", "terminal 1",
+        "terminal 2", "terminal 3", "terminal 4",
+        "terminal 5"
+    ]
+
+    for sentence in sentences:
+        sentence = " ".join(sentence.split())
+
+        if not sentence:
+            continue
+
+        lower = sentence.lower()
+
+        if any(term in lower for term in allowance_terms):
+            if any(word in lower for word in [
+                "liquid", "container", "bottle", "ml",
+                "litre", "liter"
+            ]):
+                findings["liquids_allowance"].append(sentence)
+
+        if any(term in lower for term in screening_terms):
+            if any(word in lower for word in [
+                "liquid", "bottle", "bag", "hand luggage",
+                "cabin baggage", "security", "screening"
+            ]):
+                findings["liquids_screening"].append(sentence)
+
+        if any(term in lower for term in container_terms):
+            findings["container_restrictions"].append(sentence)
+
+        if any(term in lower for term in terminal_terms):
+            findings["terminal_applicability"].append(sentence)
+
+    # Remove duplicate sentences while preserving their order.
+    for category in findings:
+        findings[category] = list(dict.fromkeys(
+            findings[category]
+        ))
+
+    return findings
+
 def monitor_airport(airport, previous):
     name = airport["airport"]
     url = airport["source"]
@@ -507,6 +611,10 @@ def monitor_airport(airport, previous):
             page_text,
             ELECTRONICS_TERMS
         )
+        
+        automated_findings = extract_automated_findings(
+            page_text)
+        save_automated_findings(airport["airport"], automated_findings)
 
         # Compare against the new extraction baselines.
         record_passage_change(
