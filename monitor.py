@@ -474,11 +474,16 @@ def extract_automated_findings(page_text):
     ]
 
     electronics_terms = [
-        "laptop", "laptops", "tablet", "tablets",
-        "large electronic", "electrical items",
-        "remove electronic", "remove your laptop",
-        "leave laptops", "leave electronics"
-    ]
+    "electrical items can be left in your hand luggage",
+    "electronics can be left in your hand luggage",
+    "laptops can be left in your hand luggage",
+    "laptops must be removed from your bag",
+    "laptops must be taken out of your bag",
+    "remove your laptop from your bag",
+    "remove laptops from your bag",
+    "electronic devices must be removed from your bag",
+    "electrical items must be removed from your bag"
+]
 
     for sentence in sentences:
         sentence = " ".join(sentence.split())
