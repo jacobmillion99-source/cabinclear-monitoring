@@ -156,7 +156,7 @@ def extract_passages(page_text, terms):
     It does not determine or verify airport rules.
     """
 
-    sentences = re.split(r"(?<=[.!?])\s+", page_text)
+    sentences = re.split(r"(?<=[.!?])\s+|(?<=\s-\s)", page_text)
 
     passages = []
     seen = set()
