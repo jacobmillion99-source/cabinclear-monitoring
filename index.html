@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CabinClear | Airport Security Monitoring</title>
+
 <style>
 * { box-sizing: border-box; }
 
@@ -88,6 +89,24 @@ main {
   color: #536174;
   line-height: 1.6;
   font-size: 14px;
+  white-space: pre-line;
+}
+
+.rule-section {
+  border-top: 1px solid #e1e7ee;
+  margin-top: 16px;
+  padding-top: 12px;
+}
+
+.rule-section h3 {
+  font-size: 16px;
+  margin: 0 0 9px;
+}
+
+.rule-section p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #536174;
 }
 
 a { color: #1769aa; }
@@ -133,12 +152,14 @@ button:hover { background: #105080; }
   <div class="summary">
     <div class="card">
       Airports monitored
-      <strong id="airportCount">5</strong>
+      <strong id="airportCount">—</strong>
     </div>
+
     <div class="card">
       Page content changes detected
       <strong id="changeCount">—</strong>
     </div>
+
     <div class="card">
       Failed checks
       <strong id="failureCount">—</strong>
@@ -147,67 +168,163 @@ button:hover { background: #105080; }
 
   <button onclick="loadDashboard()">Refresh dashboard</button>
 
-  <h2>Airport monitoring results</h2>
+  <h2>Airport monitoring and verification results</h2>
+
   <div id="airports">
-    Loading monitoring results...
+    Loading airport information...
   </div>
 
   <p class="notice">
-    CabinClear monitors changes to the content of official airport webpages.
-    A page content change does not necessarily mean an airport security policy
-    has changed. Initial liquids allowances are reference records and are not
-    independently verified by this dashboard.
+    CabinClear monitors changes to official airport webpages.
+    A webpage change does not necessarily mean an airport security
+    rule has changed.
+
+    Liquids and electronics have separate verification statuses.
+    Automated monitoring does not verify travel rules.
+
+    Only information independently checked and marked as verified
+    should be treated as confirmed.
   </p>
 
 </main>
 
 <script>
-const AIRPORTS = [
-  {
-    name: "Gatwick",
-    url: "https://www.gatwickairport.com/passenger-guides/security.html",
-    baseline_ml: 2000
-  },
-  {
-    name: "Heathrow",
-    url: "https://www.heathrow.com/at-the-airport/security-and-baggage/hand-baggage-and-liquids#liquids",
-    baseline_ml: 2000
-  },
-  {
-    name: "Stansted",
-    url: "https://www.stanstedairport.com/help/security/",
-    baseline_ml: 100
-  },
-  {
-    name: "Manchester",
-    url: "https://www.manchesterairport.co.uk/help/security/",
-    baseline_ml: 100
-  },
-  {
-    name: "Edinburgh",
-    url: "https://www.edinburghairport.com/prepare/airport-security/liquids-food-items-electricals",
-    baseline_ml: 2000
+
+function verificationLabel(status) {
+  const labels = {
+    verified: "Verified",
+    awaiting_review: "Awaiting review",
+    needs_review: "Needs review",
+    failed_check: "Failed check"
+  };
+
+  return labels[status] || "Awaiting review";
+}
+
+function verificationClass(status) {
+  if (status === "verified") return "success";
+
+  if (status === "needs_review" || status === "awaiting_review") {
+    return "warning";
   }
-];
+
+  if (status === "failed_check") return "failure";
+
+  return "";
+}
+
+function formatDate(value) {
+  if (!value) return "Not yet verified";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Date unavailable";
+  }
+
+  return date.toLocaleDateString("en-GB", {
+    dateStyle: "medium",
+    timeZone: "Europe/London"
+  });
+}
+
+function addText(parent, tag, text, className) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+
+  if (className) {
+    element.className = className;
+  }
+
+  parent.appendChild(element);
+
+  return element;
+}
+
+function addVerificationSection(parent, title, record, type) {
+  const section = document.createElement("div");
+  section.className = "rule-section";
+
+  addText(section, "h3", title);
+
+  const isLiquids = type === "liquids";
+
+  const status = isLiquids
+    ? record.liquids_verification
+    : record.electronics_verification;
+
+  const verifiedDate = isLiquids
+    ? record.liquids_last_verified
+    : record.electronics_last_verified;
+
+  const verifiedBy = isLiquids
+    ? record.liquids_verified_by
+    : record.electronics_verified_by;
+
+  const badge = addText(
+    section,
+    "span",
+    verificationLabel(status),
+    "status " + verificationClass(status)
+  );
+
+  const fields = isLiquids
+    ? [
+        ["Liquids allowance", record.liquids_allowance],
+        ["Liquids screening", record.liquids_screening]
+      ]
+    : [
+        ["Large electronics", record.large_electronics]
+      ];
+
+  fields.forEach(([label, value]) => {
+    addText(
+      section,
+      "p",
+      label + ": " + (value || "Not yet recorded")
+    );
+  });
+
+  addText(
+    section,
+    "p",
+    "Last verified: " + formatDate(verifiedDate)
+  );
+
+  if (verifiedBy) {
+    addText(section, "p", "Verified by: " + verifiedBy);
+  }
+
+  parent.appendChild(section);
+}
 
 async function loadDashboard() {
   const container = document.getElementById("airports");
-  container.textContent = "Loading monitoring results...";
+
+  container.textContent = "Loading airport information...";
 
   try {
-    const response = await fetch(
-      "data/status.json?refresh=" + Date.now(),
-      { cache: "no-store" }
-    );
+    const [rulesResponse, statusResponse] = await Promise.all([
+      fetch("data/airport_rules.json?refresh=" + Date.now(), {
+        cache: "no-store"
+      }),
+      fetch("data/status.json?refresh=" + Date.now(), {
+        cache: "no-store"
+      })
+    ]);
 
-    if (!response.ok) {
-      throw new Error("Could not load monitoring results.");
+    if (!rulesResponse.ok || !statusResponse.ok) {
+      throw new Error("Could not load the CabinClear data files.");
     }
 
-    const data = await response.json();
-    const results = data.airports || [];
+    const rulesData = await rulesResponse.json();
+    const monitoringData = await statusResponse.json();
 
-    document.getElementById("airportCount").textContent = AIRPORTS.length;
+    const airports = rulesData.airports || [];
+    const results = monitoringData.airports || [];
+
+    document.getElementById("airportCount").textContent =
+      airports.length;
 
     document.getElementById("changeCount").textContent =
       results.filter(item => item.change_detected === true).length;
@@ -217,35 +334,70 @@ async function loadDashboard() {
 
     container.innerHTML = "";
 
-    AIRPORTS.forEach(airport => {
+    airports.forEach(airport => {
       const result = results.find(
-        item => item.airport === airport.name
+        item => item.airport === airport.airport
       );
 
       const section = document.createElement("section");
       section.className = "airport";
 
-      const heading = document.createElement("h2");
-      heading.textContent = airport.name;
-      section.appendChild(heading);
+      addText(section, "h2", airport.airport);
 
-      if (!result) {
-        const message = document.createElement("p");
-        message.textContent = "Awaiting first successful check.";
-        section.appendChild(message);
-      } else {
-        const status = document.createElement("span");
-        status.className = "status " +
-          (result.check_status === "success" ? "success" : "failure");
+      addText(
+        section,
+        "p",
+        "Terminal: " + (airport.terminal || "Not specified"),
+        "details"
+      );
 
-        status.textContent = result.check_status === "success"
+      addVerificationSection(
+        section,
+        "Liquids rules",
+        airport,
+        "liquids"
+      );
+
+      addVerificationSection(
+        section,
+        "Electronics rules",
+        airport,
+        "electronics"
+      );
+
+      const temporary = document.createElement("div");
+      temporary.className = "rule-section";
+
+      addText(temporary, "h3", "Temporary rules");
+
+      addText(
+        temporary,
+        "p",
+        airport.temporary_rules || "No information recorded."
+      );
+
+      section.appendChild(temporary);
+
+      const monitoring = document.createElement("div");
+      monitoring.className = "rule-section";
+
+      addText(monitoring, "h3", "Automated monitoring");
+
+      if (result) {
+        const checkStatus = result.check_status === "success"
           ? "Check successful"
           : "Check failed";
 
-        section.appendChild(status);
-
-        const details = document.createElement("p");
-        details.className = "details";
+        addText(
+          monitoring,
+          "span",
+          checkStatus,
+          "status " + (
+            result.check_status === "success"
+              ? "success"
+              : "failure"
+          )
+        );
 
         const lastChecked = result.checked_at_utc
           ? new Date(result.checked_at_utc).toLocaleString("en-GB", {
@@ -255,27 +407,46 @@ async function loadDashboard() {
             })
           : "Not available";
 
-        details.textContent =
-          "Last checked: " + lastChecked +
-          "\nLiquids allowance reference: " + airport.baseline_ml + "ml" +
-          "\nPage content status: " + result.change_type;
+        addText(
+          monitoring,
+          "p",
+          "Last checked: " + lastChecked,
+          "details"
+        );
 
-        details.style.whiteSpace = "pre-line";
-        section.appendChild(details);
+        addText(
+          monitoring,
+          "p",
+          "Page content status: " + (result.change_type || "Unknown"),
+          "details"
+        );
 
         if (result.error) {
-          const error = document.createElement("p");
-          error.className = "details";
-          error.textContent = "Error: " + result.error;
-          section.appendChild(error);
+          addText(
+            monitoring,
+            "p",
+            "Error: " + result.error,
+            "details"
+          );
         }
+      } else {
+        addText(
+          monitoring,
+          "p",
+          "Awaiting first monitoring result.",
+          "details"
+        );
       }
 
+      section.appendChild(monitoring);
+
       const link = document.createElement("a");
-      link.href = airport.url;
+
+      link.href = airport.source;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = "Visit official airport website";
+      link.textContent = "Visit official airport source";
+
       section.appendChild(link);
 
       container.appendChild(section);
@@ -288,6 +459,7 @@ async function loadDashboard() {
 }
 
 loadDashboard();
+
 </script>
 
 </body>
