@@ -527,6 +527,29 @@ def extract_automated_findings(page_text):
 
     return findings
 
+def extract_clean_electronics_rules(findings):
+    """
+    Extract exact electronics rule statements from the evidence.
+    These are proposals only, not verified airport rules.
+    """
+
+    clean_rules = []
+
+    for passage in findings.get("large_electronics", []):
+        match = re.search(
+            r"Electrical items can be left in your hand luggage for the security search",
+            passage,
+            re.IGNORECASE
+        )
+
+        if match:
+            rule = match.group(0)
+
+            if rule not in clean_rules:
+                clean_rules.append(rule)
+
+    return clean_rules
+
 def monitor_airport(airport, previous):
     name = airport["airport"]
     url = airport["source"]
@@ -630,9 +653,15 @@ def monitor_airport(airport, previous):
             ELECTRONICS_TERMS
         )
         
-        automated_findings = extract_automated_findings(
-            page_text)
-        save_automated_findings(airport["airport"], automated_findings)
+        automated_findings = extract_automated_findings(page_text)
+
+automated_findings["clean_proposed_rules"] = {
+    "large_electronics": extract_clean_electronics_rules(
+        automated_findings
+    )
+}
+
+save_automated_findings(airport["airport"], automated_findings)
 
         # Compare against the new extraction baselines.
         record_passage_change(
