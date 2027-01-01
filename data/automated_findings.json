@@ -1,7 +1,7 @@
 {
   "airports": {
     "Gatwick": {
-      "collected_at_utc": "2027-01-01T12:07:49.764323+00:00",
+      "collected_at_utc": "2027-01-01T12:14:17.435656+00:00",
       "findings": {
         "liquids_allowance": [
           "Your passport is not required at security Liquids can now be brought through security in containers of up to two litres, provided they are not in metal or double walled containers, these still need to be emptied prior to going through security.",
@@ -26,11 +26,7 @@
           "You can bring liquids through as long as each container is under two litres and not made of metal or double walled materials.",
           "You can bring these liquid toiletries through as long as they are in individual containers under two litres and not housed within metal or double walled containers."
         ],
-        "large_electronics": [
-          "We've also included advice about specific items such as baby milk, medicines and electrical items.",
-          "These toiletries include creams, gels, pastes, sprays and aerosols Your laptop, iPad, Kindle and any other large electrical items can also be left inside your hand luggage, there is no need to remove these items from your bag to be screened Remove coats, jackets and belts.",
-          "Electrical items At security checkpoints you may be asked to remove MP3 and CD players, portable DVD players, tablets and laptops from your luggage to be screened separately."
-        ],
+        "large_electronics": [],
         "terminal_applicability": [
           "You’ll have less to carry through the terminal, and it will be much quicker and easier to get through security.",
           "Detailed accessibility guides for security We have also partnered with AccessAble, the UK’s leading accessibility information provider, to create detailed access guides for our terminals."
@@ -38,7 +34,7 @@
       }
     },
     "Heathrow": {
-      "collected_at_utc": "2027-01-01T12:07:52.899448+00:00",
+      "collected_at_utc": "2027-01-01T12:14:20.473657+00:00",
       "findings": {
         "liquids_allowance": [
           "You can take up to two pieces of hand baggage through security Liquids in containers of up to 2 litres can stay inside your cabin bag Leave laptops, tablets and other large electronic devices in your bag Empty reusable metal or insulated bottles before security.",
@@ -56,19 +52,14 @@
           "If you're carrying a reusable metal or insulated bottle, empty it before you reach security.",
           "Breast milk: can be carried even if you're travelling without your baby must be in liquid form, not frozen must be in containers of up to 2 litres should be stored in a clear container or commercially available storage bag Metal or insulated containers aren't permitted."
         ],
-        "large_electronics": [
-          "Security & baggage Banned & restricted items Medication & equipment Whether you're packing toiletries, travelling with medication or bringing a laptop, here's how to prepare for a smoother journey through security.",
-          "You can take up to two pieces of hand baggage through security Liquids in containers of up to 2 litres can stay inside your cabin bag Leave laptops, tablets and other large electronic devices in your bag Empty reusable metal or insulated bottles before security.",
-          "Each item must be no larger than: 56cm × 45cm × 25cm (22in × 18in × 10in) Handbags, laptop bags and small backpacks all count as one piece of hand baggage.",
-          "Leave laptops, tablets and other large electronic devices in your bag."
-        ],
+        "large_electronics": [],
         "terminal_applicability": [
           "This applies at Terminals 2, 3, 4 and 5."
         ]
       }
     },
     "Stansted": {
-      "collected_at_utc": "2027-01-01T12:07:55.360525+00:00",
+      "collected_at_utc": "2027-01-01T12:14:22.948177+00:00",
       "findings": {
         "liquids_allowance": [
           "List Filter Liquids Electrical Items Please remember that liquids carried in containers larger than 100ml may be removed during security screening .",
@@ -88,20 +79,14 @@
         ],
         "container_restrictions": [],
         "large_electronics": [
-          "List Filter Liquids Electrical Items Please remember that liquids carried in containers larger than 100ml may be removed during security screening .",
           "Drinks Water, other drinks Food Items Jam, soup, etc Cosmetics Make-up, moisturiser Toiletries Toothpaste, shower gel, suncream, shaving foam Fragrances Perfume, aftershave, aerosols (deodorant) Medical Inhaler, contact lens solution Electrical items can be left in your hand luggage for the security search.",
-          "Devices Tablets, laptops, iPads, camera Hair appliances Hairdryers, hair straighteners, hair curlers etc Chargers Tablets, laptops, iPads, camera Accessories Speaker, docking station House appliances Iron, electric shaver E-cigarettes Vapes Prohibited items It's an offence to carry certain items into an aircraft cabin as they could be dangerous.",
-          "Liquids Electrical items Luggage Medical equipment Travelling with children Dietary requirements Security Equipment Prohibited Items Rules & Regulations Liquids Hand luggage You can pack liquids in your hand luggage, as long as each liquid is under 100ml .",
-          "Â You do not need to show proof if the medication is either: Â In tablet form Â Liquid in a container thatâs 100ml or smaller Â Please note: There are different rules if youâre travelling with medicine that contains a controlled drug.",
-          "Â World Duty Free You can take liquids bought at World Duty Free onto your plane (such as World Duty Free perfume), or through Security that have been purchased at another Airport provided that: Â The items are sealed inside a transparent bag at the point of purchase Â The receipt for the items is sealed in the transparent bag and visible, showing it was purchased within 24 hours Â The bag must not be opened until you reach your final destination Â Hand luggage Electrical items can be left in your hand luggage for the Security search - you can find a list of examples at the top of the page.",
-          "Hold luggage There are certain electrical items that arenât permitted in your hold luggage â please see this full list .",
-          "The following medicine and medical items are allowed in both your hand luggage and your hold luggage: Tablets and capsules Essential liquid medicines Hypodermic syringes Inhalers Cooling gel packs (for baby food, or if for essential medication you must also have a doctorâs letter confirming that it needs to be kept cold) Medical equipment (for example CPAP and TENS machines) Special food and liquids needed for medical reasons or for babies Mobility aids Walking aids, wheelchairs, and battery-powered wheelchairs/mobility aids are usually allowed in the cabin (i.e."
+          "Â World Duty Free You can take liquids bought at World Duty Free onto your plane (such as World Duty Free perfume), or through Security that have been purchased at another Airport provided that: Â The items are sealed inside a transparent bag at the point of purchase Â The receipt for the items is sealed in the transparent bag and visible, showing it was purchased within 24 hours Â The bag must not be opened until you reach your final destination Â Hand luggage Electrical items can be left in your hand luggage for the Security search - you can find a list of examples at the top of the page."
         ],
         "terminal_applicability": []
       }
     },
     "Manchester": {
-      "collected_at_utc": "2027-01-01T12:07:57.642500+00:00",
+      "collected_at_utc": "2027-01-01T12:14:25.356651+00:00",
       "findings": {
         "liquids_allowance": [
           "List Filter Liquids Electrical items You can pack liquids, gels, and aerosols under 100ml each in your hand luggage.",
@@ -122,14 +107,8 @@
         ],
         "container_restrictions": [],
         "large_electronics": [
-          "List Filter Liquids Electrical items You can pack liquids, gels, and aerosols under 100ml each in your hand luggage.",
           "Drinks Water, other drinks Food items Jam, soup, etc Cosmetics Make-up, moisturiser Toiletries Toothpaste, shower gel, suncream, shaving foam Fragrances Perfume, aftershave, aerosols (deodorant) Medical Inhaler, contact lens solution Electrical items can be left in your hand luggage for the security search.",
-          "Devices Tablets, laptops, iPads, camera Hair appliances Tablets, laptops, iPads, camera Chargers Tablets, laptops, iPads, camera Accessories Speaker, docking station House appliances Iron, electric shaver E-cigarettes Vapes Prohibited items It's an offence to carry certain items into an aircraft cabin as they could be dangerous.",
-          "Liquids Electrical items Luggage Medical equipment Travelling with children Dietary requirements Security equipment Prohibited items Rules and regulations Liquids Hand luggage You can pack liquids in your hand luggage, as long as each liquid is under 100ml .",
-          "Â You do not need to show proof if the medication is either: Â In tablet form Â Liquid in a container thatâs 100ml or smaller Â Please note: There are different rules if youâre travelling with medicine that contains a controlled drug.",
-          "Â World Duty Free You can take liquids bought at World Duty Free onto your plane (such as World Duty Free perfume), or through Security that have been purchased at another Airport provided that: Â The items are sealed inside a transparent bag at the point of purchase Â The receipt for the items is sealed in the transparent bag and visible, showing it was purchased within 24 hours Â The bag must not be opened until you reach your final destination Â Hand luggage Electrical items can be left in your hand luggage for the Security search - you can find a list of examples at the top of the page.",
-          "Hold luggage There are certain electrical items that arenât permitted in your hold luggage â please see this full list .",
-          "The following medicine and medical items are allowed in both your hand luggage and your hold luggage: Tablets and capsules Essential liquid medicines Hypodermic syringes Inhalers Cooling gel packs (for baby food, or if for essential medication you must also have a doctorâs letter confirming that it needs to be kept cold) Medical equipment (for example CPAP and TENS machines) Special food and liquids needed for medical reasons or for babies Mobility aids Walking aids, wheelchairs, and battery-powered wheelchairs/mobility aids are usually allowed in the cabin (i.e."
+          "Â World Duty Free You can take liquids bought at World Duty Free onto your plane (such as World Duty Free perfume), or through Security that have been purchased at another Airport provided that: Â The items are sealed inside a transparent bag at the point of purchase Â The receipt for the items is sealed in the transparent bag and visible, showing it was purchased within 24 hours Â The bag must not be opened until you reach your final destination Â Hand luggage Electrical items can be left in your hand luggage for the Security search - you can find a list of examples at the top of the page."
         ],
         "terminal_applicability": []
       }

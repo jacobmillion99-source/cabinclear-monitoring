@@ -1,6 +1,6 @@
 Airport: Heathrow
 Category: Large electronics and screening
-Extracted at UTC: 2027-01-01T12:07:52.900473+00:00
+Extracted at UTC: 2027-01-01T12:14:20.474421+00:00
 Passages found: 7
 
 Security & baggage Banned & restricted items Medication & equipment Whether you're packing toiletries, travelling with medication or bringing a laptop, here's how to prepare for a smoother journey through security.

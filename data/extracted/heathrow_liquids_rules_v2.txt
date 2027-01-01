@@ -1,6 +1,6 @@
 Airport: Heathrow
 Category: Liquids and liquids screening
-Extracted at UTC: 2027-01-01T12:07:52.900377+00:00
+Extracted at UTC: 2027-01-01T12:14:20.474331+00:00
 Passages found: 14
 
 Hand baggage and liquids | Heathrow Skip to Content Assistance and accessibility Security wait times Heathrow Blog Route map Heathrow expansion Hand baggage and liquids Everything you need to know before you travel through security at Heathrow.
