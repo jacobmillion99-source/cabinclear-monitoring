@@ -1,0 +1,55 @@
+{
+  "airport": "Gatwick",
+  "checked_at_utc": "2027-01-02T10:02:08.600822+00:00",
+  "topics": {
+    "liquids": [
+      "Liquids can now be brought through security in containers of up to two litres, provided they are not in metal or double walled containers, these still need to be emptied prior to going through security. All other liquids can stay inside your hand luggage when passing through security. These toiletries include creams, gels, pastes, sprays and aerosols",
+      "If you do take liquids in your hand luggage, these cannot be in metal or double walled containers. All other liquid containers can now hold up to two litres and can remain in your hand luggage for security screening",
+      "Liquids, creams, gels and pastes in containers over 2 litres",
+      "Flammable liquids and solids",
+      "You can carry all baby food and liquid in your hold luggage with no restrictions. Baby food and liquid can also be carried in your hand luggage but are subject to some restrictions. These include:",
+      "You can carry what you need for your journey, in individual containers that must not exceed two litres in size. These may be subject to extra screening by security.",
+      "Expressed breast milk in individual containers no larger than two litres per container can be taken in unlimited quantities. Frozen milk is not allowed but the milk can be kept cool by cooling gel packs or ice packs.",
+      "Baby food in liquid, gel or paste form",
+      "﻿ You can carry as many of these as necessary for your trip, provided each container does not exceed two litres. They may be subject to extra screening by security.",
+      "You can carry cakes, fruit, vegetables, sandwiches and all solid foods in your hand luggage. Foods in sauces or with a high liquid content (such as sauces, pastes, soups, stews, jams, honey and other preserves) can be carried in your hand luggage but must be in individual containers that do not exceed two litres in size.",
+      "Drinks that are open or being consumed before the security checkpoint must be in containers that can be sealed. Items such as coffee cups or drink cans, which cannot be resealed, are not permitted through security and will need to be fully consumed or discarded before screening. You can bring liquids through as long as each container is under two litres and not made of metal or double walled materials. The only exception to this is milk or sterilised water for babies.",
+      "Liquids, cosmetics and toiletries",
+      "You can carry all cosmetics and toiletries in your hold luggage. You can bring both solid and liquid cosmetics and toiletries in your hand luggage if they follow these rules:",
+      "Cosmetics and toiletries no longer need to be under 100ml to come through airport security at London Gatwick. You can bring these liquid toiletries through as long as they are in individual containers under two litres and not housed within metal or double walled containers.",
+      "Please be aware that not all airports have the same equipment as London Gatwick, and these rules apply only to passengers departing from our airport. We recommend you check with any other airports you are flying from for their latest rules on taking liquids through security.",
+      "The following items are considered liquid:",
+      "Liquid soap",
+      "Due to new security scanners at London Gatwick, liquids no longer need to be under 100ml when travelling through security"
+    ],
+    "electronics": [
+      "Stringent security measures are in place at all UK airports so we've pulled together some guidance on how to prepare for security and what you can and can't take through. We've also included advice about specific items such as baby milk, medicines and electrical items.",
+      "Your laptop, iPad, Kindle and any other large electrical items can also be left inside your hand luggage, there is no need to remove these items from your bag to be screened",
+      "Electrical items",
+      "At security checkpoints you may be asked to remove MP3 and CD players, portable DVD players, tablets and laptops from your luggage to be screened separately. Digital cameras and mobile phones can stay in your hand luggage or jacket to be X-rayed. You can also bring gas hair tongs, but you cannot carry spare gas refills in either your hold or hand luggage.",
+      "Portable electronic devices containing Lithium-ion batteries with a Watt-hour rating exceeding 100 Wh, but not exceeding 160 Wh, can be taken in either hand or hold luggage. No more than two spare batteries may be carried in hand luggage only. These batteries must be individually protected to prevent short circuits."
+    ]
+  },
+  "quotes": {
+    "liquids": [
+      {
+        "text": "Liquids can now be brought through security in containers of up to two litres, provided they are not in metal or double walled containers",
+        "found": true
+      },
+      {
+        "text": "Cosmetics and toiletries no longer need to be under 100ml",
+        "found": true
+      }
+    ],
+    "electronics": [
+      {
+        "text": "any other large electrical items can also be left inside your hand luggage",
+        "found": true
+      },
+      {
+        "text": "you may be asked to remove MP3 and CD players, portable DVD players, tablets and laptops",
+        "found": true
+      }
+    ]
+  }
+}

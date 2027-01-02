@@ -1,0 +1,41 @@
+{
+  "airport": "Manchester",
+  "saved_at_utc": "2027-01-02T10:02:15.894161+00:00",
+  "saved_by": "first automatic check",
+  "topics": {
+    "liquids": [
+      "Liquids",
+      "You can pack liquids, gels, and aerosols under 100ml each in your hand luggage. Liquids under 100ml no longer need to be in a plastic bag and can be left in your hand luggage. Because of this limited liquid allowance on flights, we recommend packing liquids in your hold luggage if possible.",
+      "Please note: Liquids, aerosols, and gels over 100ml each are not permitted through Security.",
+      "You can pack liquids in your hand luggage, as long as each liquid is under 100ml . These can be left in your hand luggage during the Security search. Because of this liquid limit, we recommend packing them in your hold luggage where possible.",
+      "Please note: Liquids in containers larger than 100ml cannot go through Security even if the container is only part full. There are some exemptions.",
+      "If you wish to bring your own containers to hold 100ml or less, the container must have printed on it the measurement that the container can hold. Travel sets of containers that do not have measurements on them will not be allowed through security. Handwritten measurements or stickers are also not acceptable.",
+      "Find more information on bringing liquids in your hand luggage .",
+      "What is a liquid?",
+      "Liquid or semi-liquid foods, such as soup, jam, honey, and syrups",
+      "Liquid-solid mixtures (such as frozen food)",
+      "You can take liquid containers larger than 100ml through security at all UK airports if they:",
+      "Liquid medication",
+      "While the normal rule is that liquids must be under 100ml in your hand luggage, this is different for essential medicine, and you can take prescription medication in containers over 100ml through Security (including liquid dietary foodstuffs and inhalers). However, you may only carry through security the quantity of liquid medication that is required for your journey.",
+      "If your medication is in liquid form and in a container larger than 100ml, you’ll need to carry proof that the medication is prescribed to you (for example a letter from your doctor, or a copy of your prescription or the medicine prescription label).",
+      "Liquid in a container that’s 100ml or smaller",
+      "You can take liquids bought at World Duty Free onto your plane (such as World Duty Free perfume), or through Security that have been purchased at another Airport provided that:",
+      "If your hair curlers contain a gas cartridge, you can still pack these in your hand luggage or hold luggage, so long as the safety cover is fitted at all times. Gas cartridges are liquid under pressure and can be dangerous, so you must check the size with your airline before taking on board the aircraft (this applies to both your hand luggage and hold luggage).",
+      "Yes (up to 100ml)",
+      "Essential liquid medicines",
+      "Special food and liquids needed for medical reasons or for babies",
+      "In the context of packing food and milk for a baby, a baby must be under 36 months old. When travelling with a baby, you’re allowed to take enough baby food, baby milk, and sterilised water for the journey, even if it’s more than 100ml – for the whole trip.",
+      "Individual containers of breast milk must hold no more than 2,000ml. Each container will need to be screened at Security, and staff might need to open the containers to screen the liquids.",
+      "Yes (in containers up to 2000ml)",
+      "*Artists' acrylic, oil or watercolour paint is permitted, if the individual container contains no more than 100ml."
+    ],
+    "electronics": [
+      "Electrical items",
+      "Electrical items can be left in your hand luggage for the security search. Remove any items from your pockets and place them inside your hand luggage. You can keep all watches on, including smart watches—these don't need to be removed.",
+      "Tablets, laptops, iPads, camera",
+      "Electrical items can be left in your hand luggage for the Security search - you can find a list of examples at the top of the page. Any items in your pockets should be removed and placed inside your hand luggage.",
+      "There are certain electrical items that aren’t permitted in your hold luggage – please see this full list ."
+    ]
+  },
+  "accepted_missing": []
+}
