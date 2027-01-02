@@ -1,0 +1,39 @@
+{
+  "Gatwick": {
+    "liquids": [
+      "Liquids can now be brought through security in containers of up to two litres, provided they are not in metal or double walled containers",
+      "Cosmetics and toiletries no longer need to be under 100ml"
+    ],
+    "electronics": [
+      "any other large electrical items can also be left inside your hand luggage",
+      "you may be asked to remove MP3 and CD players, portable DVD players, tablets and laptops"
+    ]
+  },
+  "Heathrow": {
+    "liquids": [
+      "Liquids in containers of up to 2 litres can stay inside your cabin bag",
+      "If you're carrying a reusable metal or insulated bottle, empty it before you reach security"
+    ],
+    "electronics": [
+      "Leave laptops, tablets and other large electronic devices in your bag"
+    ]
+  },
+  "Stansted": {
+    "liquids": [
+      "as long as each liquid is under 100ml",
+      "Liquids in containers larger than 100ml cannot go through Security"
+    ],
+    "electronics": [
+      "Electrical items can be left in your hand luggage for the security search"
+    ]
+  },
+  "Manchester": {
+    "liquids": [
+      "as long as each liquid is under 100ml",
+      "Liquids under 100ml no longer need to be in a plastic bag and can be left in your hand luggage"
+    ],
+    "electronics": [
+      "Electrical items can be left in your hand luggage for the security search"
+    ]
+  }
+}

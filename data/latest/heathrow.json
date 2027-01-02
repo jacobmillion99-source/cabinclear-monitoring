@@ -1,0 +1,56 @@
+{
+  "airport": "Heathrow",
+  "checked_at_utc": "2027-01-02T10:02:11.390356+00:00",
+  "topics": {
+    "liquids": [
+      "Hand baggage and liquids | Heathrow",
+      "Hand baggage and liquids",
+      "Liquids in containers of up to 2 litres can stay inside your cabin bag",
+      "Empty reusable metal or insulated bottles before security. You can refill them afterwards",
+      "If you're flying home from another airport, remember the same security rules may not apply. Many airports outside Heathrow still have a 100ml liquids limit. Check the rules before your return journey.",
+      "💧 Liquids →",
+      "Liquids and special items",
+      "You can carry liquids in containers of up to 2 litres through security at Heathrow.",
+      "Leave liquids in your cabin bag when you go through security. You don't need to remove them for screening.",
+      "If you're carrying a reusable metal or insulated bottle, empty it before you reach security. You can refill it once you're through.",
+      "must be in liquid form, not frozen",
+      "must be in containers of up to 2 litres",
+      "Metal or insulated containers aren't permitted.",
+      "You can carry liquid medicines in your cabin bag.",
+      "If you need more than 2 litres during your journey, bring a prescription or letter from your doctor confirming the medicine is needed for your flight.",
+      "If you're flying to the US, powders over 350g or 350ml aren't allowed in your cabin bag.",
+      "Liquids in containers over 100ml can't be taken on flights to Australia.",
+      "Leave liquids in your cabin bag.",
+      "Flammable gases and liquids",
+      "You can usually take liquids bought after security onto your flight, including drinks, fragrances and cosmetics over 100ml."
+    ],
+    "electronics": [
+      "Whether you're packing toiletries, travelling with medication or bringing a laptop, here's how to prepare for a smoother journey through security.",
+      "Leave laptops, tablets and other large electronic devices in your bag",
+      "Make sure all electronic devices are fully charged",
+      "💻 Electronic devices →",
+      "Handbags, laptop bags and small backpacks all count as one piece of hand baggage.",
+      "Leave laptops, tablets and other large electronic devices in your bag.",
+      "Electronic devices",
+      "Make sure all electronic devices are fully charged before you travel."
+    ]
+  },
+  "quotes": {
+    "liquids": [
+      {
+        "text": "Liquids in containers of up to 2 litres can stay inside your cabin bag",
+        "found": true
+      },
+      {
+        "text": "If you're carrying a reusable metal or insulated bottle, empty it before you reach security",
+        "found": true
+      }
+    ],
+    "electronics": [
+      {
+        "text": "Leave laptops, tablets and other large electronic devices in your bag",
+        "found": true
+      }
+    ]
+  }
+}
