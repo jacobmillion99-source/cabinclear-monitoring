@@ -1,6 +1,6 @@
 Airport: Gatwick
 Category: Large electronics and screening
-Extracted at UTC: 2027-01-01T12:51:42.576919+00:00
+Extracted at UTC: 2027-01-02T05:57:08.525059+00:00
 Passages found: 5
 
 We've also included advice about specific items such as baby milk, medicines and electrical items.
