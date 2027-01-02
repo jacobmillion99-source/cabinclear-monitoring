@@ -1,137 +1,90 @@
 {
-  "generated_at_utc": "2027-01-02T10:03:42.677292+00:00",
+  "generated_at_utc": "2027-01-02T05:57:19.592900+00:00",
   "airports": [
     {
       "airport": "Gatwick",
       "url": "https://www.gatwickairport.com/passenger-guides/security.html",
-      "checked_at_utc": "2027-01-02T10:03:33.328028+00:00",
-      "last_success_at_utc": "2027-01-02T10:03:33.328028+00:00",
+      "baseline_ml": 2000,
+      "checked_at_utc": "2027-01-02T05:57:07.961363+00:00",
       "check_status": "success",
-      "result": "unchanged",
-      "changed_since_utc": null,
-      "differences": {},
-      "missing_quotes": [],
-      "quotes": {
-        "liquids": [
-          {
-            "text": "Liquids can now be brought through security in containers of up to two litres, provided they are not in metal or double walled containers",
-            "found": true
-          },
-          {
-            "text": "Cosmetics and toiletries no longer need to be under 100ml",
-            "found": true
-          }
-        ],
-        "electronics": [
-          {
-            "text": "any other large electrical items can also be left inside your hand luggage",
-            "found": true
-          },
-          {
-            "text": "you may be asked to remove MP3 and CD players, portable DVD players, tablets and laptops",
-            "found": true
-          }
-        ]
+      "change_detected": false,
+      "change_type": "no_change",
+      "content_hash": "992d82588748d2ecb5bcb566ebd65b9a02e3333b9421cb3ea0420559b1cd8ac1",
+      "extraction": {
+        "liquids_passages": 18,
+        "large_electronics_passages": 5,
+        "liquids_file": "data/extracted/gatwick_liquids_rules_v2.txt",
+        "large_electronics_file": "data/extracted/gatwick_large_electronics_rules_v2.txt"
       },
-      "baseline_saved_at_utc": "2027-01-02T10:02:08.600822+00:00",
-      "error": null,
-      "first_check": false
+      "error": null
     },
     {
       "airport": "Heathrow",
       "url": "https://www.heathrow.com/at-the-airport/security-and-baggage/hand-baggage-and-liquids#liquids",
-      "checked_at_utc": "2027-01-02T10:03:36.041130+00:00",
-      "last_success_at_utc": "2027-01-02T10:03:36.041130+00:00",
+      "baseline_ml": 2000,
+      "checked_at_utc": "2027-01-02T05:57:10.526175+00:00",
       "check_status": "success",
-      "result": "unchanged",
-      "changed_since_utc": null,
-      "differences": {},
-      "missing_quotes": [],
-      "quotes": {
-        "liquids": [
-          {
-            "text": "Liquids in containers of up to 2 litres can stay inside your cabin bag",
-            "found": true
-          },
-          {
-            "text": "If you're carrying a reusable metal or insulated bottle, empty it before you reach security",
-            "found": true
-          }
-        ],
-        "electronics": [
-          {
-            "text": "Leave laptops, tablets and other large electronic devices in your bag",
-            "found": true
-          }
-        ]
+      "change_detected": false,
+      "change_type": "no_change",
+      "content_hash": "755acd1a487550260822516a3c52814804420c143d889a7dc52669c0d45bf350",
+      "extraction": {
+        "liquids_passages": 14,
+        "large_electronics_passages": 7,
+        "liquids_file": "data/extracted/heathrow_liquids_rules_v2.txt",
+        "large_electronics_file": "data/extracted/heathrow_large_electronics_rules_v2.txt"
       },
-      "baseline_saved_at_utc": "2027-01-02T10:02:11.390356+00:00",
-      "error": null,
-      "first_check": false
+      "error": null
     },
     {
       "airport": "Stansted",
       "url": "https://www.stanstedairport.com/help/security/",
-      "checked_at_utc": "2027-01-02T10:03:38.177635+00:00",
-      "last_success_at_utc": "2027-01-02T10:03:38.177635+00:00",
+      "baseline_ml": 100,
+      "checked_at_utc": "2027-01-02T05:57:12.718499+00:00",
       "check_status": "success",
-      "result": "unchanged",
-      "changed_since_utc": null,
-      "differences": {},
-      "missing_quotes": [],
-      "quotes": {
-        "liquids": [
-          {
-            "text": "as long as each liquid is under 100ml",
-            "found": true
-          },
-          {
-            "text": "Liquids in containers larger than 100ml cannot go through Security",
-            "found": true
-          }
-        ],
-        "electronics": [
-          {
-            "text": "Electrical items can be left in your hand luggage for the security search",
-            "found": true
-          }
-        ]
+      "change_detected": false,
+      "change_type": "no_change",
+      "content_hash": "03a74371c4c0b42998ec6b61cc01816d0e919b622826a4a31af16b3d2538f327",
+      "extraction": {
+        "liquids_passages": 26,
+        "large_electronics_passages": 8,
+        "liquids_file": "data/extracted/stansted_liquids_rules_v2.txt",
+        "large_electronics_file": "data/extracted/stansted_large_electronics_rules_v2.txt"
       },
-      "baseline_saved_at_utc": "2027-01-02T10:02:13.625029+00:00",
-      "error": null,
-      "first_check": false
+      "error": null
     },
     {
       "airport": "Manchester",
       "url": "https://www.manchesterairport.co.uk/help/security/",
-      "checked_at_utc": "2027-01-02T10:03:40.362055+00:00",
-      "last_success_at_utc": "2027-01-02T10:03:40.362055+00:00",
+      "baseline_ml": 100,
+      "checked_at_utc": "2027-01-02T05:57:15.081331+00:00",
       "check_status": "success",
-      "result": "unchanged",
-      "changed_since_utc": null,
-      "differences": {},
-      "missing_quotes": [],
-      "quotes": {
-        "liquids": [
-          {
-            "text": "as long as each liquid is under 100ml",
-            "found": true
-          },
-          {
-            "text": "Liquids under 100ml no longer need to be in a plastic bag and can be left in your hand luggage",
-            "found": true
-          }
-        ],
-        "electronics": [
-          {
-            "text": "Electrical items can be left in your hand luggage for the security search",
-            "found": true
-          }
-        ]
+      "change_detected": false,
+      "change_type": "no_change",
+      "content_hash": "1e95a19cc4b06aebc57c475a6cadd8e3b6b08e4db4bb202b910f33a2d2b70180",
+      "extraction": {
+        "liquids_passages": 25,
+        "large_electronics_passages": 8,
+        "liquids_file": "data/extracted/manchester_liquids_rules_v2.txt",
+        "large_electronics_file": "data/extracted/manchester_large_electronics_rules_v2.txt"
       },
-      "baseline_saved_at_utc": "2027-01-02T10:02:15.894161+00:00",
-      "error": null,
-      "first_check": false
+      "error": null
+    },
+    {
+      "airport": "Edinburgh",
+      "url": "https://www.edinburghairport.com/prepare/airport-security/liquids-food-items-electricals",
+      "baseline_ml": 2000,
+      "checked_at_utc": "2027-01-02T05:57:17.522021+00:00",
+      "check_status": "failed",
+      "change_detected": false,
+      "change_type": "check_failed",
+      "content_hash": null,
+      "extraction": {
+        "liquids_passages": null,
+        "large_electronics_passages": null,
+        "liquids_file": "data/extracted/edinburgh_liquids_rules_v2.txt",
+        "large_electronics_file": "data/extracted/edinburgh_large_electronics_rules_v2.txt"
+      },
+      "error": "HTTP error: 403 Client Error: Forbidden for url: https://www.edinburghairport.com/prepare/airport-security/liquids-food-items-electricals"
     }
   ]
 }
