@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2027-01-02T10:02:18.515706+00:00",
+  "generated_at_utc": "2027-01-02T10:03:42.677292+00:00",
   "airports": [
     {
       "airport": "Gatwick",
       "url": "https://www.gatwickairport.com/passenger-guides/security.html",
-      "checked_at_utc": "2027-01-02T10:02:08.600822+00:00",
-      "last_success_at_utc": "2027-01-02T10:02:08.600822+00:00",
+      "checked_at_utc": "2027-01-02T10:03:33.328028+00:00",
+      "last_success_at_utc": "2027-01-02T10:03:33.328028+00:00",
       "check_status": "success",
       "result": "unchanged",
       "changed_since_utc": null,
@@ -35,13 +35,13 @@
       },
       "baseline_saved_at_utc": "2027-01-02T10:02:08.600822+00:00",
       "error": null,
-      "first_check": true
+      "first_check": false
     },
     {
       "airport": "Heathrow",
       "url": "https://www.heathrow.com/at-the-airport/security-and-baggage/hand-baggage-and-liquids#liquids",
-      "checked_at_utc": "2027-01-02T10:02:11.390356+00:00",
-      "last_success_at_utc": "2027-01-02T10:02:11.390356+00:00",
+      "checked_at_utc": "2027-01-02T10:03:36.041130+00:00",
+      "last_success_at_utc": "2027-01-02T10:03:36.041130+00:00",
       "check_status": "success",
       "result": "unchanged",
       "changed_since_utc": null,
@@ -67,13 +67,13 @@
       },
       "baseline_saved_at_utc": "2027-01-02T10:02:11.390356+00:00",
       "error": null,
-      "first_check": true
+      "first_check": false
     },
     {
       "airport": "Stansted",
       "url": "https://www.stanstedairport.com/help/security/",
-      "checked_at_utc": "2027-01-02T10:02:13.625029+00:00",
-      "last_success_at_utc": "2027-01-02T10:02:13.625029+00:00",
+      "checked_at_utc": "2027-01-02T10:03:38.177635+00:00",
+      "last_success_at_utc": "2027-01-02T10:03:38.177635+00:00",
       "check_status": "success",
       "result": "unchanged",
       "changed_since_utc": null,
@@ -99,13 +99,13 @@
       },
       "baseline_saved_at_utc": "2027-01-02T10:02:13.625029+00:00",
       "error": null,
-      "first_check": true
+      "first_check": false
     },
     {
       "airport": "Manchester",
       "url": "https://www.manchesterairport.co.uk/help/security/",
-      "checked_at_utc": "2027-01-02T10:02:15.894161+00:00",
-      "last_success_at_utc": "2027-01-02T10:02:15.894161+00:00",
+      "checked_at_utc": "2027-01-02T10:03:40.362055+00:00",
+      "last_success_at_utc": "2027-01-02T10:03:40.362055+00:00",
       "check_status": "success",
       "result": "unchanged",
       "changed_since_utc": null,
@@ -131,7 +131,7 @@
       },
       "baseline_saved_at_utc": "2027-01-02T10:02:15.894161+00:00",
       "error": null,
-      "first_check": true
+      "first_check": false
     }
   ]
 }
