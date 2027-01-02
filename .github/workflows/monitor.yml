@@ -1,13 +1,27 @@
-
 name: CabinClear Airport Monitoring
 
 on:
   workflow_dispatch:
+    inputs:
+      accept_airport:
+        description: "Accept a change you have reviewed (leave as 'none' for a normal check)"
+        type: choice
+        default: none
+        options:
+          - none
+          - Gatwick
+          - Heathrow
+          - Stansted
+          - Manchester
   schedule:
     - cron: "17 5 * * *"
 
 permissions:
   contents: write
+
+# Never let two checks save results at the same time.
+concurrency:
+  group: airport-monitoring
 
 jobs:
   monitor:
@@ -26,6 +40,8 @@ jobs:
         run: pip install requests beautifulsoup4
 
       - name: Run airport monitoring
+        env:
+          ACCEPT_AIRPORT: ${{ inputs.accept_airport }}
         run: python monitor.py
 
       - name: Save monitoring results
@@ -34,4 +50,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
           git diff --cached --quiet || git commit -m "Update airport monitoring results"
+          git pull --rebase
           git push

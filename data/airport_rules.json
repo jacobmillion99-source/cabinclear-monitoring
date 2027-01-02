@@ -76,25 +76,6 @@
       "electronics_verification": "awaiting_review",
       "electronics_last_verified": null,
       "electronics_verified_by": null
-    },
-    {
-      "airport": "Edinburgh",
-      "country": "United Kingdom",
-      "terminal": "All terminals",
-      "liquids_allowance": null,
-      "liquids_screening": null,
-      "large_electronics": null,
-      "temporary_rules": null,
-      "source": "https://www.edinburghairport.com/prepare/airport-security/liquids-food-items-electricals",
-      "verification": "awaiting_review",
-      "last_verified": null,
-      "verified_by": null,
-      "liquids_verification": "awaiting_review",
-      "liquids_last_verified": null,
-      "liquids_verified_by": null,
-      "electronics_verification": "awaiting_review",
-      "electronics_last_verified": null,
-      "electronics_verified_by": null
     }
   ]
 }
